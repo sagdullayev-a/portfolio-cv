@@ -491,12 +491,12 @@ export default function App() {
               <section id="Home" ref={heroRef} className="relative w-full h-[110vh] z-10 pointer-events-none">
                 {/* Sticky Container */}
                 <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-auto">
-                  {/* Layer 1: Animated background (radial gradient) */}
+                  {/* Layer 1: Animated background glow */}
                   <motion.div
                     style={{ opacity: bgOpacity, x: bgX, y: bgY }}
                     className="absolute inset-0 pointer-events-none overflow-hidden z-0"
                   >
-                    <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% -20%, rgba(200, 203, 255, 0.4) 0%, rgba(18, 21, 63, 0.95) 45%, rgba(11, 14, 42, 1) 100%)" }} />
+                    <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15) 0%, transparent 70%)" }} />
                   </motion.div>
 
                   {/* Layer 2: Gradient blobs (floating blurred light blobs) */}

@@ -196,7 +196,7 @@ export default function ShaderBackground() {
   const useFallback = !webglSupported || isLowPower || reducedMotion;
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#020412] select-none">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[var(--lg-bg-start)] select-none">
       {useFallback ? (
         // --- CSS FALLBACK BACKGROUND (Vibrant aurora matching WebGL scheme) ---
         <div className="absolute inset-0">
@@ -204,7 +204,7 @@ export default function ShaderBackground() {
           <div 
             className="absolute inset-0"
             style={{
-              background: "radial-gradient(circle at 50% -20%, rgba(20, 24, 68, 0.85) 0%, rgba(11, 14, 42, 1) 100%)",
+              background: "linear-gradient(180deg, var(--lg-bg-start) 0%, var(--lg-bg-mid) 40%, var(--lg-bg-end) 100%)",
             }}
           />
 
