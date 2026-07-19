@@ -53,7 +53,7 @@ export default function App() {
 
   const heroScrollProgress = useTransform(scrollY, (y) => {
     const height = typeof window !== "undefined" ? window.innerHeight : 800;
-    const range = height * 1.4;
+    const range = height * 1.1;
     return Math.min(1, Math.max(0, y / range));
   });
 
@@ -488,7 +488,7 @@ export default function App() {
           element={
             <div className="relative z-10">
               {/* ═══ HERO (Viewport 1 Scroll Track) ═══ */}
-              <section id="Home" ref={heroRef} className="relative w-full h-[140vh] z-10 pointer-events-none">
+              <section id="Home" ref={heroRef} className="relative w-full h-[110vh] z-10 pointer-events-none">
                 {/* Sticky Container */}
                 <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-auto">
                   {/* Layer 1: Animated background (radial gradient) */}
