@@ -638,7 +638,7 @@ export default function App() {
               </section>
 
               {/* ═══ INTRO SECTION (Viewport 2 Content Intro) ═══ */}
-              <section id="Intro" className="relative w-full px-6 md:px-12 lg:px-20 pt-32 pb-12 md:pt-40 md:pb-16 z-20 bg-gradient-to-b from-[#0B0E2A]/30 to-[#080A1F]/30 backdrop-blur-sm border-t border-[var(--lg-glass-border-subtle)]">
+              <section id="Intro" className="relative w-full px-6 md:px-12 lg:px-20 pt-32 pb-12 md:pt-40 md:pb-16 z-20">
                 <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
                   
                   {/* Left Column (span 7) */}
