@@ -769,12 +769,21 @@ export default function App() {
 
               {/* Marquee */}
               <div className="glass-panel-strong py-4 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-6 relative z-10">
-                <div className="flex items-center gap-16 whitespace-nowrap" style={{ animation: "marquee 10s linear infinite" }}>
-                  {[...logos, ...logos, ...logos].map((logo, i) => (
-                    <span key={i} className="text-[var(--lg-text-tertiary)] text-xs tracking-[0.3em] uppercase font-medium">
-                      {logo}
-                    </span>
-                  ))}
+                <div className="flex w-max" style={{ animation: "marquee 35s linear infinite" }}>
+                  <div className="flex items-center gap-12 md:gap-16 whitespace-nowrap pr-12 md:pr-16">
+                    {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, i) => (
+                      <span key={`m1-${i}`} className="text-[var(--lg-text-tertiary)] text-xs tracking-[0.3em] uppercase font-medium">
+                        {logo}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-12 md:gap-16 whitespace-nowrap pr-12 md:pr-16" aria-hidden="true">
+                    {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, i) => (
+                      <span key={`m2-${i}`} className="text-[var(--lg-text-tertiary)] text-xs tracking-[0.3em] uppercase font-medium">
+                        {logo}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
