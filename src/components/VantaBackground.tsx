@@ -33,14 +33,15 @@ export default function VantaBackground() {
       gyroControls:  false,
       minHeight:     200.0,
       minWidth:      200.0,
-      // Colors precisely matched to --lg-* CSS tokens from styles.css:
-      backgroundColor:  0x06081B, // --lg-bg-end      (deepest background)
-      skyColor:         0x0b0e2a, // --lg-bg-start     (deep navy horizon)
-      cloudColor:       0x1e1b52, // between bg-mid and accent — dark indigo cloud mass
-      cloudShadowColor: 0x04040f, // very dark, near-black cloud shadows
-      sunColor:         0x6366f1, // --lg-accent-start (indigo sun core)
-      sunGlareColor:    0x8b5cf6, // --lg-accent-end   (violet glare ring)
-      sunlightColor:    0x4f46e5, // slightly deeper indigo sunlight wash
+      // High-contrast Cosmic palette — clear cloud shapes with 3D depth & rim highlights
+      backgroundColor:  0x050714, // deepest dark base
+      skyColor:         0x0a0e2e, // deep navy/indigo sky
+      cloudColor:       0x5b4fa8, // mid-tone purple/indigo — clearly visible fluffy cloud mass
+      cloudShadowColor: 0x2a1f5c, // dark purple shadow — gives 3D depth to cloud undersides
+      sunColor:         0x9d7cf6, // bright violet sun core — highlights cloud edges
+      sunGlareColor:    0xb794f6, // bright purple glare ring
+      sunlightColor:    0x7c66dc, // vibrant indigo-violet sunlight wash
+
       speed:            0.8,
     });
 
