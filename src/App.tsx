@@ -12,7 +12,7 @@ import Showcase from "./components/Showcase";
 import ContactSection from "@/components/ContactSection";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import About from "./pages/About";
-const AuroraBackground = lazy(() => import("@/components/AuroraBackground"));
+import VantaBackground from "@/components/VantaBackground";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -309,10 +309,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden relative">
-      {/* 3D Animated Aurora Borealis (Northern Lights) Background */}
-      <Suspense fallback={<div className="fixed inset-0 bg-[#0B0E2A] -z-10 pointer-events-none" />}>
-        <AuroraBackground />
-      </Suspense>
+      {/* Vanta.js CLOUDS — animated Cosmic background, fixed full-screen behind all content */}
+      <VantaBackground />
 
       <AnimatePresence>
         {showWelcome && location.pathname === "/" && <WelcomeScreen />}
