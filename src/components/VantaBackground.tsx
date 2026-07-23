@@ -37,11 +37,11 @@ export default function VantaBackground() {
       scaleMobile:   1.0,
       backgroundColor:  0xffffff,
       skyColor:         0x68b8d7,
-      cloudColor:       0xadc1de,
-      cloudShadowColor: 0x183550,
-      sunColor:         0xff9919,
-      sunGlareColor:    0xff6633,
-      sunlightColor:    0xff9933,
+      cloudColor:       0xf0f6fa,
+      cloudShadowColor: 0x829bb5,
+      sunColor:         0xffffff,
+      sunGlareColor:    0xfff5e6,
+      sunlightColor:    0xfff0db,
       speed:            1,
     });
 
