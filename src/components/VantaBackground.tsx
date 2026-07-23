@@ -33,16 +33,16 @@ export default function VantaBackground() {
       gyroControls:  false,
       minHeight:     200.0,
       minWidth:      200.0,
-      // High-contrast Cosmic palette — clear cloud shapes with 3D depth & rim highlights
-      backgroundColor:  0x050714, // deepest dark base
-      skyColor:         0x0a0e2e, // deep navy/indigo sky
-      cloudColor:       0x5b4fa8, // mid-tone purple/indigo — clearly visible fluffy cloud mass
-      cloudShadowColor: 0x2a1f5c, // dark purple shadow — gives 3D depth to cloud undersides
-      sunColor:         0x9d7cf6, // bright violet sun core — highlights cloud edges
-      sunGlareColor:    0xb794f6, // bright purple glare ring
-      sunlightColor:    0x7c66dc, // vibrant indigo-violet sunlight wash
+      // Luminous Cosmic palette — deep visible indigo sky, airy violet cloud mass, and bright near-white highlights
+      backgroundColor:  0x141030, // deep indigo base
+      skyColor:         0x322769, // deep-but-visible indigo sky (vibrant presence)
+      cloudColor:       0xab9df0, // luminous, bright violet cloud mass (high clarity)
+      cloudShadowColor: 0x2e2260, // distinct dark violet shadow for 3D depth
+      sunColor:         0xe8deff, // brilliant near-white lavender sun highlight
+      sunGlareColor:    0xf4edff, // luminous near-white rim glare ring
+      sunlightColor:    0xd4c6ff, // bright lavender-violet sunlight wash on cloud edges
 
-      speed:            0.8,
+      speed:            1.0,
     });
 
     return () => {
@@ -62,7 +62,7 @@ export default function VantaBackground() {
         zIndex:          -1,
         pointerEvents:   "none",
         // Fallback shown before Vanta canvas mounts
-        backgroundColor: "#06081B",
+        backgroundColor: "#141030",
       }}
       aria-hidden="true"
     />
