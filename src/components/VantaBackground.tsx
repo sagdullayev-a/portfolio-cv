@@ -33,14 +33,16 @@ export default function VantaBackground() {
       gyroControls:  false,
       minHeight:     200.0,
       minWidth:      200.0,
+      scale:         1.0,
+      scaleMobile:   1.0,
       backgroundColor:  0xffffff,
-      skyColor:         0x5ca6ca, // dominant crisp sky blue
-      cloudColor:       0xc8d8e8, // pale white-blue-gray fluffy clouds (not pink)
-      cloudShadowColor: 0x244260, // soft deep blue cloud undersides
-      sunColor:         0xffb347, // soft golden sun core accent
-      sunGlareColor:    0xffb870, // gentle golden sun glare
-      sunlightColor:    0xffd294, // soft golden-white sunlight wash on cloud edges
-      speed:            0.8,
+      skyColor:         0x68b8d7,
+      cloudColor:       0xadc1de,
+      cloudShadowColor: 0x183550,
+      sunColor:         0xff9919,
+      sunGlareColor:    0xff6633,
+      sunlightColor:    0xff9933,
+      speed:            1,
     });
 
     return () => {
