@@ -56,32 +56,32 @@
 :root {
   --radius: 0.625rem;
 
-  /* ── Cosmic Palette ───────────────────────── */
-  --lg-bg-start: #0B0E2A;
-  --lg-bg-mid: #0D1036;
-  --lg-bg-end: #06081B;
+  /* ── Sky Light Palette ───────────────────────── */
+  --lg-bg-start: #5CA6CA;
+  --lg-bg-mid: #7EB8D8;
+  --lg-bg-end: #A8D4EB;
 
-  --lg-text-primary: #F5F6FF;
-  --lg-text-secondary: #A8ADD1;
-  --lg-text-tertiary: #8B90B8;  /* upgraded from #6F7599 → now 5.41:1 on dark bg ✅ WCAG AA */
+  --lg-text-primary: #1A2B3D;
+  --lg-text-secondary: #4A5D70;
+  --lg-text-tertiary: #6B7D90;
 
   --lg-accent-start: #6366F1;
   --lg-accent-end: #8B5CF6;
-  --lg-accent-start-btn: #4F52D6;  /* darkened for btn bg → white 5.98:1 ✅ WCAG AA */
-  --lg-accent-end-btn: #7048D6;    /* darkened for btn bg → white 5.85:1 ✅ WCAG AA */
-  --lg-accent-glow: rgba(99, 102, 241, 0.35);
+  --lg-accent-start-btn: #4F52D6;
+  --lg-accent-end-btn: #7048D6;
+  --lg-accent-glow: rgba(99, 102, 241, 0.25);
 
-  /* ── Custom Glass System CSS Variables ───── */
-  --glass-bg-alpha: 0.38;
-  --glass-bg-alpha-strong: 0.52;
-  --glass-bg: rgba(13, 16, 54, var(--glass-bg-alpha));
-  --glass-bg-strong: rgba(10, 12, 36, var(--glass-bg-alpha-strong));
-  --glass-blur: 28px;
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-subtle: rgba(255, 255, 255, 0.04);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  --glass-shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.45);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* ── Custom Light Glass System CSS Variables ───── */
+  --glass-bg-alpha: 0.65;
+  --glass-bg-alpha-strong: 0.82;
+  --glass-bg: rgba(255, 255, 255, var(--glass-bg-alpha));
+  --glass-bg-strong: rgba(255, 255, 255, var(--glass-bg-alpha-strong));
+  --glass-blur: 24px;
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-subtle: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 8px 32px rgba(70, 90, 120, 0.12);
+  --glass-shadow-strong: 0 16px 48px rgba(70, 90, 120, 0.18);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   /* ── Map existing design tokens ─────────── */
   --lg-glass-bg: var(--glass-bg);
@@ -97,38 +97,38 @@
   --lg-radius-lg: 28px;
   --lg-radius-pill: 999px;
 
-  /* ── Shadcn compat tokens (dark mode) ──────────── */
-  --background: oklch(0.12 0.03 260);
-  --foreground: oklch(0.97 0.01 250);
-  --card: oklch(0.14 0.03 260);
-  --card-foreground: oklch(0.97 0.01 250);
-  --popover: oklch(0.14 0.03 260);
-  --popover-foreground: oklch(0.97 0.01 250);
+  /* ── Shadcn compat tokens (light mode) ──────────── */
+  --background: oklch(0.95 0.02 240);
+  --foreground: oklch(0.22 0.04 240);
+  --card: oklch(0.98 0.01 240);
+  --card-foreground: oklch(0.22 0.04 240);
+  --popover: oklch(0.98 0.01 240);
+  --popover-foreground: oklch(0.22 0.04 240);
   --primary: oklch(0.55 0.22 264);
-  --primary-foreground: oklch(0.97 0.01 250);
-  --secondary: oklch(0.18 0.03 260);
-  --secondary-foreground: oklch(0.97 0.01 250);
-  --muted: oklch(0.18 0.03 260);
-  --muted-foreground: oklch(0.7 0.02 260);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --secondary: oklch(0.92 0.02 240);
+  --secondary-foreground: oklch(0.22 0.04 240);
+  --muted: oklch(0.92 0.02 240);
+  --muted-foreground: oklch(0.45 0.03 240);
   --accent: oklch(0.55 0.22 290);
-  --accent-foreground: oklch(0.97 0.01 250);
-  --destructive: oklch(0.4 0.2 27);
-  --destructive-foreground: oklch(0.97 0.01 250);
-  --border: oklch(0.25 0.03 260);
-  --input: oklch(0.25 0.03 260);
+  --accent-foreground: oklch(0.98 0.01 250);
+  --destructive: oklch(0.5 0.2 27);
+  --destructive-foreground: oklch(0.98 0.01 250);
+  --border: oklch(0.85 0.02 240);
+  --input: oklch(0.85 0.02 240);
   --ring: oklch(0.55 0.22 264);
   --chart-1: oklch(0.48 0.22 264);
   --chart-2: oklch(0.6 0.15 290);
   --chart-3: oklch(0.4 0.15 220);
   --chart-4: oklch(0.8 0.18 84);
   --chart-5: oklch(0.7 0.18 70);
-  --sidebar: oklch(0.12 0.03 260);
-  --sidebar-foreground: oklch(0.97 0.01 250);
+  --sidebar: oklch(0.95 0.02 240);
+  --sidebar-foreground: oklch(0.22 0.04 240);
   --sidebar-primary: oklch(0.55 0.22 264);
-  --sidebar-primary-foreground: oklch(0.97 0.01 250);
-  --sidebar-accent: oklch(0.18 0.03 260);
-  --sidebar-accent-foreground: oklch(0.97 0.01 250);
-  --sidebar-border: oklch(0.25 0.03 260);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.92 0.02 240);
+  --sidebar-accent-foreground: oklch(0.22 0.04 240);
+  --sidebar-border: oklch(0.85 0.02 240);
   --sidebar-ring: oklch(0.55 0.22 264);
 }
 
@@ -192,19 +192,19 @@
 }
 
 .glass-card {
-  background: rgba(13, 16, 54, calc(var(--glass-bg-alpha) * 0.8));
+  background: rgba(255, 255, 255, calc(var(--glass-bg-alpha) * 0.95));
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--lg-glass-border-subtle);
   border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), var(--lg-glass-inset);
+  box-shadow: 0 4px 20px rgba(70, 90, 120, 0.1), var(--lg-glass-inset);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: rgba(13, 16, 54, calc(var(--glass-bg-alpha) * 1.15));
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), var(--lg-glass-inset);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px rgba(70, 90, 120, 0.18), var(--lg-glass-inset);
   transform: translateY(-2px);
 }
 
@@ -259,19 +259,19 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lg-text-primary);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(139, 124, 246, 0.25);
+  border: 1.5px solid rgba(139, 124, 246, 0.4);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-glossy-outline:hover {
   transform: translateY(-2px);
-  background: rgba(139, 124, 246, 0.08);
-  border-color: rgba(139, 124, 246, 0.5);
-  box-shadow: 0 6px 16px rgba(139, 124, 246, 0.15);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(139, 124, 246, 0.7);
+  box-shadow: 0 6px 16px rgba(139, 124, 246, 0.2);
 }
 
 .btn-glossy-outline:active {

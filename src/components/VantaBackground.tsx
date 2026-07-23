@@ -15,17 +15,17 @@
  */
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import CLOUDS from "vanta/dist/vanta.clouds.min";
+import CLOUDS2 from "vanta/dist/vanta.clouds2.min";
 
 export default function VantaBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const effectRef = useRef<ReturnType<typeof CLOUDS> | null>(null);
+  const effectRef = useRef<ReturnType<typeof CLOUDS2> | null>(null);
 
   useEffect(() => {
     if (effectRef.current || !containerRef.current) return;
 
-    effectRef.current = CLOUDS({
+    effectRef.current = CLOUDS2({
       el:            containerRef.current,
       THREE,
       mouseControls: true,
@@ -33,16 +33,13 @@ export default function VantaBackground() {
       gyroControls:  false,
       minHeight:     200.0,
       minWidth:      200.0,
-      // Luminous Cosmic palette — deep visible indigo sky, airy violet cloud mass, and bright near-white highlights
-      backgroundColor:  0x141030, // deep indigo base
-      skyColor:         0x322769, // deep-but-visible indigo sky (vibrant presence)
-      cloudColor:       0xab9df0, // luminous, bright violet cloud mass (high clarity)
-      cloudShadowColor: 0x2e2260, // distinct dark violet shadow for 3D depth
-      sunColor:         0xe8deff, // brilliant near-white lavender sun highlight
-      sunGlareColor:    0xf4edff, // luminous near-white rim glare ring
-      sunlightColor:    0xd4c6ff, // bright lavender-violet sunlight wash on cloud edges
-
-      speed:            1.0,
+      scale:         1.0,
+      texturePath:   "/textures/noise.png",
+      backgroundColor: 0x000000,
+      skyColor:        0x5ca6ca,
+      cloudColor:      0x334d80,
+      lightColor:      0xffffff,
+      speed:           1,
     });
 
     return () => {
@@ -61,8 +58,7 @@ export default function VantaBackground() {
         inset:           0,
         zIndex:          -1,
         pointerEvents:   "none",
-        // Fallback shown before Vanta canvas mounts
-        backgroundColor: "#141030",
+        backgroundColor: "#5ca6ca",
       }}
       aria-hidden="true"
     />

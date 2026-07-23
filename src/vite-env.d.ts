@@ -8,6 +8,11 @@ declare module "vanta/dist/vanta.clouds.min" {
   const CLOUDS: (opts: Record<string, any>) => { destroy: () => void; [k: string]: any };
   export default CLOUDS;
 }
+declare module "vanta/dist/vanta.clouds2.min" {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const CLOUDS2: (opts: Record<string, any>) => { destroy: () => void; [k: string]: any };
+  export default CLOUDS2;
+}
 
 
 interface ImportMetaEnv {

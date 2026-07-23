@@ -326,7 +326,7 @@ export default function App() {
       >
         <nav
           className={`flex items-center gap-1.5 px-2 transition-all duration-500 ${
-            scrolled ? "py-1.5 px-3 shadow-lg shadow-indigo-950/10" : "py-2.5 px-4"
+            scrolled ? "py-1.5 px-3 shadow-lg shadow-sky-900/10" : "py-2.5 px-4"
           }`}
           style={{
             borderRadius: "var(--lg-radius-pill)",
@@ -334,17 +334,17 @@ export default function App() {
             backdropFilter: "blur(24px) saturate(180%)",
             WebkitBackdropFilter: "blur(24px) saturate(180%)",
             border: "1px solid var(--lg-glass-border)",
-            boxShadow: "0 12px 32px rgba(5, 6, 20, 0.4)",
+            boxShadow: "0 8px 24px rgba(70, 90, 120, 0.12)",
           }}
         >
           {/* Logo */}
           <div
             ref={logoRef}
             onClick={handleLogoClick}
-            className="flex items-center gap-2 pr-3 border-r border-white/10 cursor-pointer select-none"
+            className="flex items-center gap-2 pr-3 border-r border-slate-300/40 cursor-pointer select-none"
             style={{ transformOrigin: "center" }}
           >
-            <img src="/assets/logo.jpg" alt="Logo" className="w-7 h-7 rounded-full object-cover ring-2 ring-white/10" />
+            <img src="/assets/logo.jpg" alt="Logo" className="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-500/20" />
             <span className="text-[10px] md:text-xs tracking-[0.2em] text-[var(--lg-text-primary)] uppercase font-bold whitespace-nowrap">
               HAN
             </span>
@@ -358,8 +358,8 @@ export default function App() {
                   onClick={() => scrollTo(item.id)}
                   className={`relative px-4 py-1.5 text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 ${
                     activeNav === item.id
-                      ? "bg-white/10 text-white shadow-sm"
-                      : "text-[var(--lg-text-secondary)] hover:text-white hover:bg-white/5"
+                      ? "bg-[var(--lg-accent-start)]/10 text-[var(--lg-accent-start)] shadow-sm font-bold"
+                      : "text-[var(--lg-text-secondary)] hover:text-[var(--lg-text-primary)] hover:bg-white/40"
                   }`}
                 >
                   {t(`navbar.${item.key}`)}
@@ -369,10 +369,10 @@ export default function App() {
           </ul>
 
           {/* Language Switcher Dropdown (Desktop) */}
-          <div className="relative hidden md:block border-l border-white/10 pl-2 pr-1">
+          <div className="relative hidden md:block border-l border-slate-300/40 pl-2 pr-1">
             <button
               onClick={(e) => { e.stopPropagation(); setLangOpen(!langOpen); }}
-              className="flex items-center gap-1 text-[11px] font-bold text-[var(--lg-text-secondary)] hover:text-white uppercase px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors"
+              className="flex items-center gap-1 text-[11px] font-bold text-[var(--lg-text-secondary)] hover:text-[var(--lg-text-primary)] uppercase px-3 py-1.5 rounded-full hover:bg-white/40 transition-colors"
             >
               <span>{activeLang}</span>
               <ChevronDown size={12} className={`transition-transform duration-200 ${langOpen ? "rotate-180" : ""}`} />
@@ -384,7 +384,7 @@ export default function App() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.95 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-full mt-2 w-20 bg-[#14183a] border border-white/10 rounded-xl shadow-xl flex flex-col p-1 z-50"
+                  className="absolute right-0 top-full mt-2 w-20 bg-white/90 backdrop-blur-md border border-white/60 rounded-xl shadow-lg shadow-sky-900/10 flex flex-col p-1 z-50"
                 >
                   {LANGS.map((lang) => (
                     <button
@@ -396,7 +396,7 @@ export default function App() {
                       className={`text-[10px] font-bold py-1.5 rounded-lg transition-colors uppercase ${
                         activeLang === lang
                           ? "bg-gradient-to-r from-[var(--lg-accent-start)] to-[var(--lg-accent-end)] text-white"
-                          : "text-[var(--lg-text-secondary)] hover:text-white hover:bg-white/5"
+                          : "text-[var(--lg-text-secondary)] hover:text-[var(--lg-text-primary)] hover:bg-black/5"
                       }`}
                     >
                       {lang}
@@ -410,7 +410,7 @@ export default function App() {
           {/* Hamburger (Mobile only) */}
           <button
             onClick={() => setMobileMenu(!mobileMenu)}
-            className="w-9 h-9 rounded-full border border-white/10 hover:border-white/20 bg-white/5 flex md:hidden items-center justify-center text-[var(--lg-text-secondary)] hover:text-white hover:bg-white/10 transition-all duration-200 ml-1.5 cursor-pointer"
+            className="w-9 h-9 rounded-full border border-white/60 hover:border-white bg-white/60 flex md:hidden items-center justify-center text-[var(--lg-text-primary)] hover:bg-white/80 transition-all duration-200 ml-1.5 cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileMenu ? <X size={16} /> : <Menu size={16} />}
@@ -429,7 +429,7 @@ export default function App() {
             className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 md:hidden"
             onClick={(e) => { if (e.target === e.currentTarget) setMobileMenu(false); }}
             style={{
-              background: "rgba(11, 14, 42, 0.96)",
+              background: "rgba(240, 246, 252, 0.96)",
               backdropFilter: "blur(30px) saturate(200%)",
               WebkitBackdropFilter: "blur(30px) saturate(200%)",
             }}
@@ -469,7 +469,7 @@ export default function App() {
                   className={`text-xs font-bold min-w-[44px] min-h-[44px] px-4 py-2 rounded-full transition-all duration-200 ${
                     activeLang === lang
                       ? "bg-gradient-to-r from-[var(--lg-accent-start)] to-[var(--lg-accent-end)] text-white shadow-md shadow-indigo-500/25"
-                      : "bg-white/5 border border-white/10 text-[var(--lg-text-secondary)]"
+                      : "bg-white/40 border border-white/60 text-[var(--lg-text-secondary)] hover:text-[var(--lg-text-primary)]"
                   }`}
                 >
                   {lang}
@@ -504,7 +504,7 @@ export default function App() {
                   >
                     {/* Large Purple-Blue Planet on Left */}
                     <div className="absolute top-[20%] left-[-10%] w-[380px] h-[380px] rounded-full opacity-60"
-                      style={{ background: "radial-gradient(circle at center, rgba(168, 85, 247, 0.4) 0%, rgba(99, 102, 241, 0.1) 50%, transparent 70%)", filter: "blur(40px)", animation: "blobFloat1 25s ease-in-out infinite" }} />
+                      style={{ background: "radial-gradient(circle at center, rgba(168, 85, 247, 0.3) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 70%)", filter: "blur(40px)", animation: "blobFloat1 25s ease-in-out infinite" }} />
                     
                     {/* Small Lavender Planet on Top Right */}
                     <div className="absolute top-[10%] right-[15%] w-[200px] h-[200px] rounded-full opacity-50"
@@ -512,25 +512,25 @@ export default function App() {
                     
                     {/* Medium Indigo-Purple Planet on Bottom Right */}
                     <div className="absolute bottom-[10%] right-[-8%] w-[450px] h-[450px] rounded-full opacity-45"
-                      style={{ background: "radial-gradient(circle at center, rgba(99, 102, 241, 0.35) 0%, rgba(139, 92, 246, 0.08) 60%, transparent 80%)", filter: "blur(50px)", animation: "blobFloat1 20s ease-in-out infinite" }} />
+                      style={{ background: "radial-gradient(circle at center, rgba(99, 102, 241, 0.25) 0%, rgba(139, 92, 246, 0.06) 60%, transparent 80%)", filter: "blur(50px)", animation: "blobFloat1 20s ease-in-out infinite" }} />
 
                     {/* Sparkles / Star Dots */}
-                    <div className="absolute top-[15%] left-[12%] w-[2px] h-[2px] bg-white rounded-full opacity-60 animate-pulse" />
-                    <div className="absolute top-[40%] left-[8%] w-[3px] h-[3px] bg-blue-200 rounded-full opacity-40" />
-                    <div className="absolute top-[75%] left-[25%] w-[2px] h-[2px] bg-white rounded-full opacity-50 animate-pulse" />
-                    <div className="absolute top-[25%] right-[18%] w-[2px] h-[2px] bg-purple-200 rounded-full opacity-70 animate-pulse" />
-                    <div className="absolute top-[60%] right-[8%] w-[3px] h-[3px] bg-white rounded-full opacity-35" />
+                    <div className="absolute top-[15%] left-[12%] w-[2px] h-[2px] bg-indigo-500 rounded-full opacity-60 animate-pulse" />
+                    <div className="absolute top-[40%] left-[8%] w-[3px] h-[3px] bg-blue-400 rounded-full opacity-40" />
+                    <div className="absolute top-[75%] left-[25%] w-[2px] h-[2px] bg-indigo-600 rounded-full opacity-50 animate-pulse" />
+                    <div className="absolute top-[25%] right-[18%] w-[2px] h-[2px] bg-purple-500 rounded-full opacity-70 animate-pulse" />
+                    <div className="absolute top-[60%] right-[8%] w-[3px] h-[3px] bg-indigo-400 rounded-full opacity-35" />
                   </motion.div>
 
                   {/* Concentric Elliptical Orbit Rings */}
                   <div className="absolute inset-0 z-5 pointer-events-none flex items-center justify-center">
                     <svg className="w-full h-full opacity-35 max-w-5xl max-h-[80vh]" viewBox="0 0 1000 600" fill="none">
-                      <ellipse cx="500" cy="300" rx="360" ry="140" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1.2" transform="rotate(-12 500 300)" />
-                      <ellipse cx="500" cy="300" rx="420" ry="170" stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1.2" strokeDasharray="3 6" transform="rotate(8 500 300)" />
-                      <circle cx="210" cy="220" r="2.5" fill="#fff" className="animate-pulse" />
-                      <circle cx="790" cy="380" r="3" fill="#c7d2fe" className="animate-pulse" />
-                      <circle cx="500" cy="160" r="1.5" fill="#fff" />
-                      <circle cx="450" cy="440" r="2" fill="#a5b4fc" />
+                      <ellipse cx="500" cy="300" rx="360" ry="140" stroke="rgba(70, 90, 120, 0.25)" strokeWidth="1.2" transform="rotate(-12 500 300)" />
+                      <ellipse cx="500" cy="300" rx="420" ry="170" stroke="rgba(70, 90, 120, 0.15)" strokeWidth="1.2" strokeDasharray="3 6" transform="rotate(8 500 300)" />
+                      <circle cx="210" cy="220" r="2.5" fill="rgba(99, 102, 241, 0.6)" className="animate-pulse" />
+                      <circle cx="790" cy="380" r="3" fill="rgba(139, 92, 246, 0.6)" className="animate-pulse" />
+                      <circle cx="500" cy="160" r="1.5" fill="rgba(99, 102, 241, 0.5)" />
+                      <circle cx="450" cy="440" r="2" fill="rgba(139, 92, 246, 0.5)" />
                     </svg>
                   </div>
 
@@ -560,11 +560,11 @@ export default function App() {
                         initial={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.8, ease: "easeInOut" }}
-                        className="absolute inset-0 z-15 flex items-center justify-center bg-gradient-to-b from-[#0B0E2A] via-[#0D1036] to-[#06081B] pointer-events-none"
+                        className="absolute inset-0 z-15 flex items-center justify-center bg-gradient-to-b from-[#5CA6CA] via-[#7EB8D8] to-[#A8D4EB] pointer-events-none"
                       >
                         <div className="flex flex-col items-center gap-3">
                           <div className="w-10 h-10 rounded-full border-2 border-[var(--lg-accent-start)]/30 border-t-[var(--lg-accent-start)] animate-spin" />
-                          <div className="text-[var(--lg-text-tertiary)] font-mono text-[10px] uppercase tracking-[0.25em] animate-pulse">
+                          <div className="text-[var(--lg-text-secondary)] font-mono text-[10px] uppercase tracking-[0.25em] animate-pulse">
                             Loading 3D Scene...
                           </div>
                         </div>
@@ -591,7 +591,7 @@ export default function App() {
                           href={soc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-10 h-10 rounded-full border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 flex items-center justify-center text-[var(--lg-text-secondary)] hover:text-white transition-all duration-300 hover:scale-110 cursor-pointer z-20"
+                          className="w-10 h-10 rounded-full border border-white/60 hover:border-white bg-white/50 hover:bg-white/80 flex items-center justify-center text-[var(--lg-text-secondary)] hover:text-[var(--lg-accent-start)] shadow-sm transition-all duration-300 hover:scale-110 cursor-pointer z-20"
                         >
                           <Icon size={16} />
                         </a>

@@ -545,7 +545,7 @@ export default function About() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-sm"
               onClick={() => setShowLangModal(false)}
             />
 
@@ -561,11 +561,11 @@ export default function About() {
               <div
                 className="pointer-events-auto w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl"
                 style={{
-                  background: "rgba(13, 15, 38, 0.92)",
-                  border: "1px solid rgba(139, 124, 246, 0.3)",
+                  background: "rgba(255, 255, 255, 0.92)",
+                  border: "1px solid rgba(255, 255, 255, 0.8)",
                   backdropFilter: "blur(24px)",
                   WebkitBackdropFilter: "blur(24px)",
-                  boxShadow: "0 20px 60px rgba(5, 6, 20, 0.8), 0 0 0 1px rgba(139,124,246,0.1) inset",
+                  boxShadow: "0 20px 60px rgba(70, 90, 120, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset",
                 }}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -582,7 +582,7 @@ export default function About() {
                       <FileText size={16} className="text-white" />
                     </div>
                     <div>
-                      <h2 className="text-sm font-bold text-white tracking-wide">
+                      <h2 className="text-sm font-bold text-[var(--lg-text-primary)] tracking-wide">
                         Download Resume
                       </h2>
                       <p className="text-xs text-[var(--lg-text-tertiary)] mt-0.5">
@@ -592,7 +592,7 @@ export default function About() {
                   </div>
                   <button
                     onClick={() => setShowLangModal(false)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-white/10 text-[var(--lg-text-tertiary)] hover:text-white"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-black/5 text-[var(--lg-text-tertiary)] hover:text-[var(--lg-text-primary)]"
                   >
                     <X size={16} />
                   </button>
@@ -609,16 +609,16 @@ export default function About() {
                         className="w-full flex items-center gap-4 px-5 py-4 rounded-xl text-left transition-all duration-200 group relative overflow-hidden"
                         style={{
                           background: isCurrentLang
-                            ? "linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15))"
-                            : "rgba(20, 24, 58, 0.4)",
+                            ? "linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08))"
+                            : "rgba(255, 255, 255, 0.6)",
                           border: isCurrentLang
-                            ? "1px solid rgba(99, 102, 241, 0.5)"
-                            : "1px solid rgba(139, 124, 246, 0.12)",
+                            ? "1px solid rgba(99, 102, 241, 0.4)"
+                            : "1px solid rgba(255, 255, 255, 0.8)",
                         }}
                         onMouseEnter={(e) => {
                           if (!isCurrentLang) {
                             (e.currentTarget as HTMLElement).style.background =
-                              "rgba(20, 24, 58, 0.7)";
+                              "rgba(255, 255, 255, 0.9)";
                             (e.currentTarget as HTMLElement).style.borderColor =
                               "rgba(99,102,241,0.35)";
                           }
@@ -626,9 +626,9 @@ export default function About() {
                         onMouseLeave={(e) => {
                           if (!isCurrentLang) {
                             (e.currentTarget as HTMLElement).style.background =
-                              "rgba(20, 24, 58, 0.4)";
+                              "rgba(255, 255, 255, 0.6)";
                             (e.currentTarget as HTMLElement).style.borderColor =
-                              "rgba(139, 124, 246, 0.12)";
+                              "rgba(255, 255, 255, 0.8)";
                           }
                         }}
                       >
@@ -636,8 +636,7 @@ export default function About() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <span
-                              className="text-sm font-semibold"
-                              style={{ color: isCurrentLang ? "#c7d2fe" : "#e2e8f0" }}
+                              className="text-sm font-semibold text-[var(--lg-text-primary)]"
                             >
                               {label}
                             </span>
@@ -645,9 +644,9 @@ export default function About() {
                               <span
                                 className="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wide"
                                 style={{
-                                  background: "rgba(99,102,241,0.25)",
-                                  color: "#818cf8",
-                                  border: "1px solid rgba(99,102,241,0.3)",
+                                  background: "rgba(99,102,241,0.15)",
+                                  color: "#4f52d6",
+                                  border: "1px solid rgba(99,102,241,0.25)",
                                 }}
                               >
                                 Current
@@ -660,8 +659,8 @@ export default function About() {
                         </div>
                         <Download
                           size={15}
-                          style={{ color: isCurrentLang ? "#818cf8" : "#6b7280", flexShrink: 0 }}
-                          className="group-hover:text-white transition-colors"
+                          style={{ color: isCurrentLang ? "#4f52d6" : "#6b7280", flexShrink: 0 }}
+                          className="group-hover:text-[var(--lg-text-primary)] transition-colors"
                         />
                       </button>
                     );
