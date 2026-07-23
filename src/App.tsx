@@ -489,38 +489,14 @@ export default function App() {
               <section id="Home" ref={heroRef} className="relative w-full h-[110vh] z-10 pointer-events-none">
                 {/* Sticky Container */}
                 <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-auto">
-                  {/* Layer 1: Animated background glow */}
-                  <motion.div
-                    style={{ opacity: bgOpacity, x: bgX, y: bgY }}
-                    className="absolute inset-0 pointer-events-none overflow-hidden z-0"
-                  >
-                    <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% -20%, rgba(92, 166, 202, 0.15) 0%, transparent 70%)" }} />
-                  </motion.div>
-
-                  {/* Layer 2: Gradient blobs (floating blurred light blobs) */}
-                  <motion.div
-                    style={{ x: blobX, y: blobY }}
-                    className="absolute inset-0 pointer-events-none z-0"
-                  >
-                    {/* Sky Blue Soft Glow on Left */}
-                    <div className="absolute top-[20%] left-[-10%] w-[380px] h-[380px] rounded-full opacity-50"
-                      style={{ background: "radial-gradient(circle at center, rgba(92, 166, 202, 0.25) 0%, rgba(126, 184, 216, 0.08) 50%, transparent 70%)", filter: "blur(40px)", animation: "blobFloat1 25s ease-in-out infinite" }} />
-                    
-                    {/* Soft Golden Sunlight Glow on Top Right */}
-                    <div className="absolute top-[10%] right-[15%] w-[220px] h-[220px] rounded-full opacity-40"
-                      style={{ background: "radial-gradient(circle at center, rgba(255, 210, 150, 0.3) 0%, rgba(255, 180, 100, 0.1) 60%, transparent 80%)", filter: "blur(24px)", animation: "blobFloat2 30s ease-in-out infinite" }} />
-                    
-                    {/* Sky Blue Glow on Bottom Right */}
-                    <div className="absolute bottom-[10%] right-[-8%] w-[450px] h-[450px] rounded-full opacity-40"
-                      style={{ background: "radial-gradient(circle at center, rgba(126, 184, 216, 0.2) 0%, rgba(92, 166, 202, 0.05) 60%, transparent 80%)", filter: "blur(50px)", animation: "blobFloat1 20s ease-in-out infinite" }} />
-
-                    {/* Sparkles / Star Dots */}
+                  {/* Sparkles / Star Dots */}
+                  <div className="absolute inset-0 pointer-events-none z-0">
                     <div className="absolute top-[15%] left-[12%] w-[2px] h-[2px] bg-sky-200 rounded-full opacity-60 animate-pulse" />
                     <div className="absolute top-[40%] left-[8%] w-[3px] h-[3px] bg-blue-300 rounded-full opacity-40" />
                     <div className="absolute top-[75%] left-[25%] w-[2px] h-[2px] bg-sky-300 rounded-full opacity-50 animate-pulse" />
                     <div className="absolute top-[25%] right-[18%] w-[2px] h-[2px] bg-amber-200 rounded-full opacity-70 animate-pulse" />
                     <div className="absolute top-[60%] right-[8%] w-[3px] h-[3px] bg-sky-200 rounded-full opacity-35" />
-                  </motion.div>
+                  </div>
 
                   {/* Concentric Elliptical Orbit Rings */}
                   <div className="absolute inset-0 z-5 pointer-events-none flex items-center justify-center">
