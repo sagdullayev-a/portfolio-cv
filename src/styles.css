@@ -56,14 +56,14 @@
 :root {
   --radius: 0.625rem;
 
-  /* ── Sky Light Palette ───────────────────────── */
-  --lg-bg-start: #5CA6CA;
-  --lg-bg-mid: #7EB8D8;
-  --lg-bg-end: #A8D4EB;
+  /* ── Sunset Sky Light Palette ───────────────────────── */
+  --lg-bg-start: #68B8D7;
+  --lg-bg-mid: #8ECBE0;
+  --lg-bg-end: #ADC1DE;
 
-  --lg-text-primary: #1A2B3D;
-  --lg-text-secondary: #4A5D70;
-  --lg-text-tertiary: #6B7D90;
+  --lg-text-primary: #101E2C;
+  --lg-text-secondary: #364A5D;
+  --lg-text-tertiary: #52667A;
 
   --lg-accent-start: #6366F1;
   --lg-accent-end: #8B5CF6;

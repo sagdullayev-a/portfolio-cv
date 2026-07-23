@@ -88,7 +88,7 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
           alt={item.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E2A]/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-4 right-4">
           <p className="text-[var(--lg-text-primary)] font-semibold text-sm leading-snug line-clamp-2">
             {item.title}
@@ -156,7 +156,7 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
           alt={t(item.title)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E2A]/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-4 right-4">
           <p className="text-[var(--lg-text-primary)] font-semibold text-sm leading-snug line-clamp-2">
             {t(item.title)}

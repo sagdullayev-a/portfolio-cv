@@ -537,7 +537,7 @@ export default function App() {
                   {/* Layer 3: Spline Scene */}
                   {(
                     <motion.div
-                      style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
+                      style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur, mixBlendMode: "screen" }}
                       className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-auto"
                     >
                       <iframe
@@ -560,7 +560,7 @@ export default function App() {
                         initial={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.8, ease: "easeInOut" }}
-                        className="absolute inset-0 z-15 flex items-center justify-center bg-gradient-to-b from-[#5CA6CA] via-[#7EB8D8] to-[#A8D4EB] pointer-events-none"
+                        className="absolute inset-0 z-15 flex items-center justify-center bg-gradient-to-b from-[#68B8D7] via-[#8ECBE0] to-[#ADC1DE] pointer-events-none"
                       >
                         <div className="flex flex-col items-center gap-3">
                           <div className="w-10 h-10 rounded-full border-2 border-[var(--lg-accent-start)]/30 border-t-[var(--lg-accent-start)] animate-spin" />
