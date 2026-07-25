@@ -16,6 +16,7 @@ import VantaBackground from "@/components/VantaBackground";
 import ShaderBackground from "@/components/ShaderBackground";
 
 import { PerformanceProvider, usePerformanceTier } from "@/context/PerformanceContext";
+import useSmoothScroll from "@/hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -57,6 +58,7 @@ function AppContent() {
   const [isBandCardOpen, setIsBandCardOpen] = useState(false);
 
   const tier = usePerformanceTier();
+  useSmoothScroll();
 
   // Scroll and Mouse coordinates for Layer Parallax
   const heroRef = useRef<HTMLDivElement>(null);
@@ -253,10 +255,20 @@ function AppContent() {
       navigate("/");
     } else {
       const element = document.getElementById(id);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const lenis = (window as any).__LENIS__;
       if (id === "Home") {
-        gsap.to(window, { duration: 1.1, scrollTo: { y: 0 }, ease: "power3.inOut" });
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 1.2 });
+        } else {
+          gsap.to(window, { duration: 1.2, scrollTo: { y: 0 }, ease: "power2.out" });
+        }
       } else if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        if (lenis) {
+          lenis.scrollTo(element, { offset: 0, duration: 1.2 });
+        } else {
+          gsap.to(window, { duration: 1.2, scrollTo: { y: element, offsetY: 0 }, ease: "power2.out" });
+        }
       }
       setActiveNav(id);
       setMobileMenu(false);
@@ -771,20 +783,22 @@ function AppContent() {
                 </div>
               </section>
 
-              {/* Marquee */}
-              <div className="glass-panel-strong py-4 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-6 relative z-10">
+              {/* Marquee Ticker */}
+              <div className="glass-panel-strong py-4 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-6 relative z-10 border border-[var(--lg-glass-border)] shadow-md">
                 <div className="flex w-max" style={{ animation: "marquee 35s linear infinite" }}>
-                  <div className="flex items-center gap-12 md:gap-16 whitespace-nowrap pr-12 md:pr-16">
+                  <div className="flex items-center gap-10 md:gap-14 whitespace-nowrap pr-10 md:pr-14">
                     {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, i) => (
-                      <span key={`m1-${i}`} className="text-[var(--lg-text-tertiary)] text-xs tracking-[0.3em] uppercase font-medium">
-                        {logo}
+                      <span key={`m1-${i}`} className="flex items-center gap-3 text-[var(--lg-text-primary)] text-xs tracking-[0.35em] uppercase font-bold">
+                        <span>{logo}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--lg-accent-start)] shadow-[0_0_8px_rgba(99,102,241,0.6)]" />
                       </span>
                     ))}
                   </div>
-                  <div className="flex items-center gap-12 md:gap-16 whitespace-nowrap pr-12 md:pr-16" aria-hidden="true">
+                  <div className="flex items-center gap-10 md:gap-14 whitespace-nowrap pr-10 md:pr-14" aria-hidden="true">
                     {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, i) => (
-                      <span key={`m2-${i}`} className="text-[var(--lg-text-tertiary)] text-xs tracking-[0.3em] uppercase font-medium">
-                        {logo}
+                      <span key={`m2-${i}`} className="flex items-center gap-3 text-[var(--lg-text-primary)] text-xs tracking-[0.35em] uppercase font-bold">
+                        <span>{logo}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--lg-accent-start)] shadow-[0_0_8px_rgba(99,102,241,0.6)]" />
                       </span>
                     ))}
                   </div>

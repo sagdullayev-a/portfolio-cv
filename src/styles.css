@@ -62,8 +62,8 @@
   --lg-bg-end: #ADC1DE;
 
   --lg-text-primary: #101E2C;
-  --lg-text-secondary: #364A5D;
-  --lg-text-tertiary: #52667A;
+  --lg-text-secondary: #1F2F3E;
+  --lg-text-tertiary: #3B4D60;
 
   --lg-accent-start: #6366F1;
   --lg-accent-end: #8B5CF6;
@@ -167,8 +167,21 @@
   }
 
   html {
+    scroll-behavior: smooth;
     scrollbar-width: none;
     -ms-overflow-style: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

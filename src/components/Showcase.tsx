@@ -88,15 +88,15 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
           alt={item.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[var(--lg-text-primary)] font-semibold text-sm leading-snug line-clamp-2">
+          <p className="text-white font-bold text-sm leading-snug line-clamp-2 drop-shadow-md">
             {item.title}
           </p>
         </div>
       </div>
       <div className="p-5 flex items-center justify-between">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--lg-text-tertiary)] font-mono">
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--lg-text-secondary)] font-bold font-mono">
           {item.tech}
         </span>
         <button
@@ -108,9 +108,9 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
             window.open(item.github, "_blank", "noopener,noreferrer");
           }}
           className="flex items-center justify-center w-8 h-8 rounded-full
-          bg-white/5 border border-white/10 text-[var(--lg-text-secondary)]
+          bg-white/40 border border-white/60 text-[var(--lg-text-primary)]
           hover:bg-[var(--lg-accent-start)] hover:text-white hover:border-transparent
-          transition-all duration-200 active:scale-95 z-10"
+          transition-all duration-200 active:scale-95 z-10 shadow-sm"
         >
           <GithubIcon />
         </button>
@@ -156,23 +156,23 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
           alt={t(item.title)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[var(--lg-text-primary)] font-semibold text-sm leading-snug line-clamp-2">
+          <p className="text-white font-bold text-sm leading-snug line-clamp-2 drop-shadow-md">
             {t(item.title)}
           </p>
         </div>
       </div>
       <div className="px-5 py-4 flex items-center justify-between">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--lg-text-tertiary)] font-mono">
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--lg-text-secondary)] font-bold font-mono">
           {t(item.tech)}
         </span>
         <button
           onClick={handleDownload}
           className="flex items-center justify-center w-8 h-8 rounded-full
-          bg-white/5 border border-white/10 text-[var(--lg-text-secondary)]
+          bg-white/40 border border-white/60 text-[var(--lg-text-primary)]
           hover:bg-[var(--lg-accent-start)] hover:text-white hover:border-transparent
-          transition-all duration-200 active:scale-95"
+          transition-all duration-200 active:scale-95 shadow-sm"
         >
           {downloading ? <Spinner /> : <DownloadIcon />}
         </button>

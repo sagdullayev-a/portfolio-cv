@@ -257,14 +257,14 @@ const AiChatBlock = memo(function AiChatBlock() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.15 }}
-              className="glass-panel-strong !rounded-xl px-5 py-4 flex items-center justify-between"
+              className="glass-panel-strong !rounded-xl px-5 py-4 flex items-center justify-between border border-[var(--lg-glass-border)] shadow-sm"
             >
-              <span className="text-xs text-[var(--lg-text-tertiary)] uppercase tracking-wider font-medium">
+              <span className="text-xs text-[var(--lg-text-secondary)] uppercase tracking-wider font-bold">
                 {item.label}
               </span>
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full" style={{ background: item.color }} />
-                <span className="text-sm font-semibold text-[var(--lg-text-primary)]">{item.value}</span>
+                <div className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ background: item.color }} />
+                <span className="text-sm font-bold text-[var(--lg-text-primary)]">{item.value}</span>
               </div>
             </motion.div>
           ))}
@@ -274,17 +274,16 @@ const AiChatBlock = memo(function AiChatBlock() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
-            className="glass-panel-strong !rounded-xl px-5 py-4"
+            className="glass-panel-strong !rounded-xl px-5 py-4 border border-[var(--lg-glass-border)] shadow-sm"
           >
-            <p className="text-xs text-[var(--lg-text-tertiary)] uppercase tracking-wider font-medium mb-3">
+            <p className="text-xs text-[var(--lg-text-secondary)] uppercase tracking-wider font-bold mb-3">
               {t("chat.interests.title")}
             </p>
             <div className="flex flex-wrap gap-2">
               {interestTags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] font-medium px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(99,102,241,0.08)", color: "var(--lg-accent-start)" }}
+                  className="text-[11px] font-bold px-3 py-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/15 text-indigo-900 shadow-sm"
                 >
                   {tag}
                 </span>
