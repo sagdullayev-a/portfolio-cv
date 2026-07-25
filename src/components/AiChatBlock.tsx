@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { CHAT_API_URL } from "@/config/api";
@@ -13,7 +13,7 @@ interface HistoryItem {
   parts: { text: string }[];
 }
 
-export default function AiChatBlock() {
+const AiChatBlock = memo(function AiChatBlock() {
   const { t } = useTranslation();
 
   // Build question/answer arrays from i18n keys
@@ -295,4 +295,6 @@ export default function AiChatBlock() {
       </div>
     </div>
   );
-}
+});
+
+export default AiChatBlock;

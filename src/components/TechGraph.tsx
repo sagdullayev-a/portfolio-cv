@@ -56,13 +56,16 @@ interface NodePhysicsState {
   seed: number;
 }
 
+import { usePerformanceTier } from "@/context/PerformanceContext";
+
 export default function TechGraph() {
   const { t } = useTranslation();
+  const tier = usePerformanceTier();
 
   const [activeCategory, setActiveCategory] = useState<TechCategory | null>(null);
   const [selectedTech, setSelectedTech] = useState<TechNode>(techStack[4]); // React default
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
-  const [mode, setMode] = useState<Mode>("sphere");
+  const [mode, setMode] = useState<Mode>(tier === "low" ? "grid" : "sphere");
 
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -364,11 +367,30 @@ export default function TechGraph() {
       });
 
       lastTime = timestamp;
-      rafId.current = requestAnimationFrame(render);
+      if (isVisible) {
+        rafId.current = requestAnimationFrame(render);
+      } else {
+        rafId.current = null;
+      }
+    }
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible && !rafId.current) {
+        rafId.current = requestAnimationFrame(render);
+      }
+    }, { threshold: 0.05 });
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
     }
 
     rafId.current = requestAnimationFrame(render);
-    return () => { if (rafId.current) cancelAnimationFrame(rafId.current); };
+    return () => {
+      observer.disconnect();
+      if (rafId.current) cancelAnimationFrame(rafId.current);
+    };
   }, []);
 
   // Background drag to rotate 3D sphere

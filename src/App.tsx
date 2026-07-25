@@ -13,8 +13,16 @@ import ContactSection from "@/components/ContactSection";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import About from "./pages/About";
 import VantaBackground from "@/components/VantaBackground";
+import ShaderBackground from "@/components/ShaderBackground";
+
+import { PerformanceProvider, usePerformanceTier } from "@/context/PerformanceContext";
 
 gsap.registerPlugin(ScrollToPlugin);
+
+// VAQTINCHALIK: fon taqqoslash uchun. 'vanta' yoki 'shader' qilib qiymatini almashtirib solishtiring.
+// 'vanta'  → Vanta.js CLOUDS (yangi 3D bulutlar effekti)
+// 'shader' → ShaderBackground (eski custom WebGL shader)
+const ACTIVE_BACKGROUND: 'shader' | 'vanta' = 'vanta';
 
 
 
@@ -30,7 +38,7 @@ const navKeys = [
   { id: "contact", key: "contact" },
 ] as const;
 
-export default function App() {
+function AppContent() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -46,6 +54,9 @@ export default function App() {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [webglSupported, setWebglSupported] = useState(true);
+  const [isBandCardOpen, setIsBandCardOpen] = useState(false);
+
+  const tier = usePerformanceTier();
 
   // Scroll and Mouse coordinates for Layer Parallax
   const heroRef = useRef<HTMLDivElement>(null);
@@ -97,13 +108,21 @@ export default function App() {
   const rightSidebarY = useTransform(smoothProgress, [0, 0.2], ["-50%", "calc(-50% - 30px)"]);
 
   useEffect(() => {
+    let animFrameId: number | null = null;
     const handleMouseMove = (e: MouseEvent) => {
-      const { innerWidth, innerHeight } = window;
-      mouseX.set((e.clientX / innerWidth) - 0.5);
-      mouseY.set((e.clientY / innerHeight) - 0.5);
+      if (animFrameId !== null) return;
+      animFrameId = requestAnimationFrame(() => {
+        const { innerWidth, innerHeight } = window;
+        mouseX.set((e.clientX / innerWidth) - 0.5);
+        mouseY.set((e.clientY / innerHeight) - 0.5);
+        animFrameId = null;
+      });
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (animFrameId !== null) cancelAnimationFrame(animFrameId);
+    };
   }, []);
 
   useEffect(() => {
@@ -309,8 +328,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden relative">
-      {/* Vanta.js CLOUDS — animated Cosmic background, fixed full-screen behind all content */}
-      <VantaBackground />
+      {/* Dynamic Background Toggle: Only the selected background is mounted to prevent GPU overhead */}
+      {ACTIVE_BACKGROUND === "shader" && <ShaderBackground isPaused={isBandCardOpen} />}
+      {ACTIVE_BACKGROUND === "vanta" && <VantaBackground isPaused={isBandCardOpen} />}
 
       <AnimatePresence>
         {showWelcome && location.pathname === "/" && <WelcomeScreen />}
@@ -510,12 +530,22 @@ export default function App() {
                     </svg>
                   </div>
 
-                  {/* Layer 3: Spline Scene */}
-                  {(
-                    <motion.div
-                      style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
-                      className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-auto"
-                    >
+                  {/* Layer 3: Spline Scene / Static Fallback on Low Tier */}
+                  <motion.div
+                    style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
+                    className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-auto"
+                  >
+                    {tier === "low" || isMobile ? (
+                      <picture className="w-full h-full flex items-center justify-center p-4">
+                        <source srcset="/assets/website.webp" type="image/webp" />
+                        <img
+                          src="/assets/website.png"
+                          alt="Hero 3D Scene Preview"
+                          className="max-w-full max-h-full object-contain filter drop-shadow-2xl"
+                          onLoad={() => setIframeLoaded(true)}
+                        />
+                      </picture>
+                    ) : (
                       <iframe
                         src="https://my.spline.design/interactiveaiwebsite-Khl7eAw5ScnSq53JnqIW0APA/"
                         frameBorder="0"
@@ -526,8 +556,8 @@ export default function App() {
                         allow="autoplay; fullscreen"
                         onLoad={() => setIframeLoaded(true)}
                       ></iframe>
-                    </motion.div>
-                  )}
+                    )}
+                  </motion.div>
 
                   {/* Premium Loading Shimmer Loader */}
                   <AnimatePresence>
@@ -768,7 +798,7 @@ export default function App() {
 
               {/* Sections */}
               <section id="about" className="relative z-10">
-                <FrontendDeveloperSection />
+                <FrontendDeveloperSection onBandCardToggle={setIsBandCardOpen} />
               </section>
               <section id="showcase" className="relative z-10">
                 <Showcase />
@@ -791,6 +821,14 @@ export default function App() {
         } />
       </Routes>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <PerformanceProvider>
+      <AppContent />
+    </PerformanceProvider>
   );
 }
 

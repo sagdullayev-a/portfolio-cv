@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, memo } from "react";
 import { FaWhatsapp, FaEnvelope, FaInstagram, FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -18,7 +18,7 @@ interface FormFields {
   message: string;
 }
 
-export default function ContactSection() {
+const ContactSection = memo(function ContactSection() {
   const { t } = useTranslation();
   const [form, setForm] = useState<FormFields>({
     name: "",
@@ -633,4 +633,6 @@ export default function ContactSection() {
       </div>
     </section>
   );
-}
+});
+
+export default ContactSection;

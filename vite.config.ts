@@ -19,7 +19,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          "vendor-three": ["three", "@react-three/fiber", "@react-three/drei", "@react-three/rapier", "meshline"],
+          "vendor-three": ["three", "@react-three/fiber", "@react-three/drei", "meshline"],
+          "vendor-rapier": ["@react-three/rapier"],
           "vendor-motion": ["framer-motion"],
           "vendor-gsap": ["gsap"],
           "vendor-react": ["react", "react-dom", "react-router-dom"],

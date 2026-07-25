@@ -1,11 +1,17 @@
-import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { useEffect, useRef, useState, lazy, Suspense, memo } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+interface FrontendDeveloperSectionProps {
+  onBandCardToggle?: (isOpen: boolean) => void;
+}
+
 const BandCard = lazy(() => import("./BandCard"));
 
-export default function FrontendDeveloperSection() {
+const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
+  onBandCardToggle,
+}: FrontendDeveloperSectionProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
@@ -15,6 +21,14 @@ export default function FrontendDeveloperSection() {
   const [goAbout, setGoAbout] = useState(false);
 
   const navigate = useNavigate();
+
+  const handleToggleCard = () => {
+    setShowCard((prev) => {
+      const next = !prev;
+      onBandCardToggle?.(next);
+      return next;
+    });
+  };
 
   useEffect(() => setMounted(true), []);
 
@@ -166,7 +180,7 @@ export default function FrontendDeveloperSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.9 }}
-            onClick={() => setShowCard((s) => !s)}
+            onClick={handleToggleCard}
             className="btn-glossy-outline relative z-20 pointer-events-auto"
           >
             {showCard ? t("frontendSection.hideCard") : t("frontendSection.showCard")}
@@ -204,4 +218,6 @@ export default function FrontendDeveloperSection() {
       </AnimatePresence>
     </motion.section>
   );
-}
+});
+
+export default FrontendDeveloperSection;

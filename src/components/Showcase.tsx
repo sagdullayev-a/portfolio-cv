@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, memo } from "react";
 import { useTranslation } from "react-i18next";
 import TechGraph from "./TechGraph";
 
@@ -6,21 +6,21 @@ const projects = [
   {
     title: "Turnir.uz",
     tech: "React + Node.js + Prisma",
-    thumbnail: "/assets/turnir-cover.png",
+    thumbnail: "/assets/turnir-cover.webp",
     github: "https://github.com/sagdullayev-a/turnir.uz",
     liveUrl: "https://eturnir-uz.netlify.app/",
   },
   {
     title: "Wedding Hall",
     tech: "Next.js + Zustand + NextAuth",
-    thumbnail: "/assets/wedding-hall-cover.png",
+    thumbnail: "/assets/wedding-hall-cover.webp",
     github: "https://github.com/sagdullayev-a/wedding-hall",
     liveUrl: "https://wedding-hall-z4k5.vercel.app/",
   },
   {
     title: "Sagdullayev.uz",
     tech: "Three.js + Rapier + GSAP",
-    thumbnail: "/assets/sagdullayev-cover.png",
+    thumbnail: "/assets/sagdullayev-cover.webp",
     github: "https://github.com/sagdullayev-a/portfolio",
     liveUrl: "https://sagdullayev.uz",
   },
@@ -30,22 +30,22 @@ const certificates = [
   {
     title: "showcase.certs.codingNinja.title",
     tech: "showcase.certs.codingNinja.tech",
-    thumbnail: "/assets/coding-ninja-cert.png",
+    thumbnail: "/assets/coding-ninja-cert.webp",
   },
   {
     title: "showcase.certs.frontend.title",
     tech: "showcase.certs.frontend.tech",
-    thumbnail: "/assets/frontend-cert.jpg",
+    thumbnail: "/assets/frontend-cert.webp",
   },
   {
     title: "showcase.certs.backend.title",
     tech: "showcase.certs.backend.tech",
-    thumbnail: "/assets/backend-cert.png",
+    thumbnail: "/assets/backend-cert.webp",
   },
   {
     title: "showcase.certs.btec.title",
     tech: "showcase.certs.btec.tech",
-    thumbnail: "/assets/btec-cert.png",
+    thumbnail: "/assets/btec-cert.webp",
   },
 ];
 
@@ -190,7 +190,7 @@ type TabId = "projects" | "certificates" | "tech";
 // tabs definition moved inside component or mapped dynamically to support i18n properly.
 const tabIds: TabId[] = ["projects", "certificates", "tech"];
 
-export default function ShowcaseSection() {
+const ShowcaseSection = memo(function ShowcaseSection() {
   const { t } = useTranslation();
   const [active, setActive] = useState<TabId>("projects");
   const [animKey, setAnimKey] = useState(0);
@@ -358,4 +358,6 @@ export default function ShowcaseSection() {
       </div>
     </section>
   );
-}
+});
+
+export default ShowcaseSection;

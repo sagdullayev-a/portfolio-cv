@@ -7,43 +7,15 @@ import { useScroll } from "framer-motion";
 const ShaderBackgroundInner = () => {
   const meshRef = useRef<THREE.Mesh>(null);
   const { size, gl } = useThree();
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [contextLost, setContextLost] = useState(false);
-
-  // Get scroll progress from framer-motion useScroll
-  const { scrollYProgress } = useScroll();
-
-  useEffect(() => {
-    const canvasEl = gl.domElement;
-
-    const handleContextLost = (e: Event) => {
-      e.preventDefault();
-      console.warn("ShaderBackground WebGL context lost.");
-      setContextLost(true);
-    };
-
-    const handleContextRestored = () => {
-      console.log("ShaderBackground WebGL context restored.");
-      setContextLost(false);
-    };
-
-    canvasEl.addEventListener("webglcontextlost", handleContextLost);
-    canvasEl.addEventListener("webglcontextrestored", handleContextRestored);
-
-    return () => {
-      canvasEl.removeEventListener("webglcontextlost", handleContextLost);
-      canvasEl.removeEventListener("webglcontextrestored", handleContextRestored);
-    };
-  }, [gl]);
+  const targetMouseRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth) * 2 - 1;
-      const y = -(e.clientY / window.innerHeight) * 2 + 1;
-      setMousePos({ x, y });
+      targetMouseRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouseRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
@@ -75,8 +47,8 @@ const ShaderBackgroundInner = () => {
     uniforms.u_scrollProgress.value = scrollYProgress.get();
 
     // u_mouse interpolation (spring behavior for smooth reaction)
-    uniforms.u_mouse.value.x += (mousePos.x - uniforms.u_mouse.value.x) * 0.05;
-    uniforms.u_mouse.value.y += (mousePos.y - uniforms.u_mouse.value.y) * 0.05;
+    uniforms.u_mouse.value.x += (targetMouseRef.current.x - uniforms.u_mouse.value.x) * 0.05;
+    uniforms.u_mouse.value.y += (targetMouseRef.current.y - uniforms.u_mouse.value.y) * 0.05;
   });
 
   const vertexShader = `
@@ -147,7 +119,14 @@ const ShaderBackgroundInner = () => {
   );
 };
 
-export default function ShaderBackground() {
+import { usePerformanceTier } from "@/context/PerformanceContext";
+
+interface ShaderBackgroundProps {
+  isPaused?: boolean;
+}
+
+export default function ShaderBackground({ isPaused = false }: ShaderBackgroundProps) {
+  const tier = usePerformanceTier();
   // 1. Detect WebGL support synchronously on initial render
   const [webglSupported, setWebglSupported] = useState(() => {
     if (typeof window === "undefined") return true;
@@ -192,8 +171,8 @@ export default function ShaderBackground() {
     return () => media.removeEventListener("change", listener);
   }, []);
 
-  // Render Fallback Background if WebGL unsupported, Mobile, Low-Power, or Reduced Motion active
-  const useFallback = !webglSupported || isLowPower || reducedMotion;
+  // Render Fallback Background if WebGL unsupported, Mobile, Low-Power, Reduced Motion active, or Low Tier
+  const useFallback = !webglSupported || isLowPower || reducedMotion || tier === "low";
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[var(--lg-bg-start)] select-none">
@@ -233,6 +212,7 @@ export default function ShaderBackground() {
       ) : (
         // --- WebGL SHADER CANVAS ---
         <Canvas
+          frameloop={isPaused ? "never" : "always"}
           gl={{
             alpha: false,
             antialias: false,
