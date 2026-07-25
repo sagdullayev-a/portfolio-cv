@@ -42,7 +42,7 @@ export default function VantaBackground() {
       sunColor: 0xff9919,
       sunGlareColor: 0xff6633,
       sunlightColor: 0xff9933,
-      speed: 0.7,
+      speed: 1,
     });
 
     return () => {

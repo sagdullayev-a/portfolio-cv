@@ -513,7 +513,7 @@ export default function App() {
                   {/* Layer 3: Spline Scene */}
                   {(
                     <motion.div
-                      style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur, mixBlendMode: "screen" }}
+                      style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
                       className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-auto"
                     >
                       <iframe
