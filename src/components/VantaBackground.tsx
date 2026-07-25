@@ -45,8 +45,8 @@ export default function VantaBackground({ isPaused = false }: VantaBackgroundPro
       gyroControls: false,
       minHeight: 200.0,
       minWidth: 200.0,
-      scale: 1.5,
-      scaleMobile: 2.0,
+      scale: 2.0,
+      scaleMobile: 3.0,
       backgroundColor: 0xffffff,
       skyColor: 0x68b8d7,
       cloudColor: 0xadc1de,
@@ -69,22 +69,31 @@ export default function VantaBackground({ isPaused = false }: VantaBackgroundPro
     };
   }, [tier]);
 
-  // Control pause/resume when isPaused changes
+  // Control pause/resume when isPaused or page visibility changes
   useEffect(() => {
-    const vanta = effectRef.current;
-    if (!vanta) return;
+    const handleVisibilityChange = () => {
+      const vanta = effectRef.current;
+      if (!vanta) return;
 
-    if (isPaused) {
-      if (vanta.req) {
-        window.cancelAnimationFrame(vanta.req);
-        vanta.req = null;
+      if (document.hidden || isPaused) {
+        if (vanta.req) {
+          window.cancelAnimationFrame(vanta.req);
+          vanta.req = null;
+        }
+      } else {
+        if (!vanta.req && typeof vanta.animationLoop === "function") {
+          vanta.prevNow = performance.now();
+          vanta.animationLoop();
+        }
       }
-    } else {
-      if (!vanta.req && typeof vanta.animationLoop === "function") {
-        vanta.prevNow = performance.now();
-        vanta.animationLoop();
-      }
-    }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    handleVisibilityChange();
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, [isPaused]);
 
   if (tier === "low") {

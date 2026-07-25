@@ -101,7 +101,9 @@ function AppContent() {
 
   const bgOpacity = useTransform(smoothProgress, [0, 0.55], [1, 0.85]);
   const splineScale = useTransform(smoothProgress, [0, 0.55], [1, 0.82]);
-  const splineOpacity = useTransform(smoothProgress, [0, 0.55], [1, 0.15]);
+  const splineOpacity = useTransform(smoothProgress, [0, 0.55], [1, 0]);
+  const splineVisibility = useTransform(smoothProgress, [0, 0.55, 0.56], ["visible", "visible", "hidden"]);
+  const splinePointerEvents = useTransform(smoothProgress, [0, 0.55, 0.56], ["auto", "auto", "none"]);
   const splineYScroll = useTransform(smoothProgress, [0, 0.55], [0, -80]);
   const splineBlurValue = useTransform(smoothProgress, [0, 0.55], [0, 8]);
   const splineBlur = useTransform(splineBlurValue, (v) => `blur(${v}px)`);
@@ -534,8 +536,8 @@ function AppContent() {
 
                   {/* Layer 3: Spline Scene / Static Fallback on Low Tier */}
                   <motion.div
-                    style={{ scale: splineScale, opacity: splineOpacity, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
-                    className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-auto"
+                    style={{ scale: splineScale, opacity: splineOpacity, visibility: splineVisibility, pointerEvents: splinePointerEvents, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
+                    className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
                   >
                     {tier === "low" || isMobile ? (
                       <picture className="w-full h-full flex items-center justify-center p-4">

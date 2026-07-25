@@ -79,8 +79,8 @@
   --glass-bg: rgba(255, 255, 255, var(--glass-bg-alpha));
   --glass-bg-strong: rgba(255, 255, 255, var(--glass-bg-alpha-strong));
   --glass-card-bg: rgba(255, 255, 255, var(--glass-card-alpha));
-  --glass-blur: 16px;
-  --glass-blur-strong: 20px;
+  --glass-blur: 10px;
+  --glass-blur-strong: 12px;
   --glass-border: rgba(255, 255, 255, 0.48);
   --glass-border-subtle: rgba(255, 255, 255, 0.40);
   --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.10);
@@ -192,30 +192,33 @@
 
 .glass-panel {
   background: var(--lg-glass-bg);
-  backdrop-filter: blur(var(--lg-glass-blur)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--lg-glass-blur));
+  -webkit-backdrop-filter: blur(var(--lg-glass-blur));
   border: 1px solid var(--lg-glass-border);
   border-radius: var(--lg-radius);
   box-shadow: var(--lg-glass-shadow), var(--lg-glass-inset);
+  transform: translateZ(0);
 }
 
 .glass-panel-strong {
   background: var(--lg-glass-bg-strong);
-  backdrop-filter: blur(var(--glass-blur-strong)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
   border: 1px solid var(--lg-glass-border);
   border-radius: var(--lg-radius);
   box-shadow: var(--lg-glass-shadow-strong), var(--lg-glass-inset);
+  transform: translateZ(0);
 }
 
 .glass-card {
   background: rgba(255, 255, 255, calc(var(--glass-bg-alpha) * 0.95));
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--lg-glass-border-subtle);
   border-radius: 20px;
   box-shadow: 0 4px 20px rgba(70, 90, 120, 0.1), var(--lg-glass-inset);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
 }
 
 .glass-card:hover {
