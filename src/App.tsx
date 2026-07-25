@@ -530,17 +530,7 @@ function AppContent() {
                     <div className="absolute top-[60%] right-[8%] w-[3px] h-[3px] bg-sky-200 rounded-full opacity-35" />
                   </div>
 
-                  {/* Concentric Elliptical Orbit Rings */}
-                  <div className="absolute inset-0 z-5 pointer-events-none flex items-center justify-center">
-                    <svg className="w-full h-full opacity-35 max-w-5xl max-h-[80vh]" viewBox="0 0 1000 600" fill="none">
-                      <ellipse cx="500" cy="300" rx="360" ry="140" stroke="rgba(70, 90, 120, 0.25)" strokeWidth="1.2" transform="rotate(-12 500 300)" />
-                      <ellipse cx="500" cy="300" rx="420" ry="170" stroke="rgba(70, 90, 120, 0.15)" strokeWidth="1.2" strokeDasharray="3 6" transform="rotate(8 500 300)" />
-                      <circle cx="210" cy="220" r="2.5" fill="rgba(2, 132, 199, 0.6)" className="animate-pulse" />
-                      <circle cx="790" cy="380" r="3" fill="rgba(6, 182, 212, 0.6)" className="animate-pulse" />
-                      <circle cx="500" cy="160" r="1.5" fill="rgba(2, 132, 199, 0.5)" />
-                      <circle cx="450" cy="440" r="2" fill="rgba(6, 182, 212, 0.5)" />
-                    </svg>
-                  </div>
+
 
                   {/* Layer 3: Spline Scene / Static Fallback on Low Tier */}
                   <motion.div
