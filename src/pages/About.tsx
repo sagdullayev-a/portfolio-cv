@@ -559,14 +559,7 @@ export default function About() {
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
               <div
-                className="pointer-events-auto w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl"
-                style={{
-                  background: "rgba(255, 255, 255, 0.92)",
-                  border: "1px solid rgba(255, 255, 255, 0.8)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  boxShadow: "0 20px 60px rgba(70, 90, 120, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset",
-                }}
+                className="pointer-events-auto w-full max-w-sm rounded-2xl overflow-hidden glass-panel-strong shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal Header */}

@@ -72,16 +72,19 @@
   --lg-accent-glow: rgba(99, 102, 241, 0.25);
 
   /* ── Custom Light Glass System CSS Variables ───── */
-  --glass-bg-alpha: 0.65;
-  --glass-bg-alpha-strong: 0.82;
+  --glass-bg-alpha: 0.30;
+  --glass-bg-alpha-strong: 0.46;
+  --glass-card-alpha: 0.35;
   --glass-bg: rgba(255, 255, 255, var(--glass-bg-alpha));
   --glass-bg-strong: rgba(255, 255, 255, var(--glass-bg-alpha-strong));
-  --glass-blur: 24px;
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-border-subtle: rgba(255, 255, 255, 0.45);
-  --glass-shadow: 0 8px 32px rgba(70, 90, 120, 0.12);
-  --glass-shadow-strong: 0 16px 48px rgba(70, 90, 120, 0.18);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-card-bg: rgba(255, 255, 255, var(--glass-card-alpha));
+  --glass-blur: 16px;
+  --glass-blur-strong: 20px;
+  --glass-border: rgba(255, 255, 255, 0.48);
+  --glass-border-subtle: rgba(255, 255, 255, 0.40);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.10);
+  --glass-shadow-strong: 0 12px 40px rgba(31, 38, 135, 0.14);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
   /* ── Map existing design tokens ─────────── */
   --lg-glass-bg: var(--glass-bg);
@@ -98,38 +101,38 @@
   --lg-radius-pill: 999px;
 
   /* ── Shadcn compat tokens (light mode) ──────────── */
-  --background: oklch(0.95 0.02 240);
-  --foreground: oklch(0.22 0.04 240);
-  --card: oklch(0.98 0.01 240);
-  --card-foreground: oklch(0.22 0.04 240);
-  --popover: oklch(0.98 0.01 240);
-  --popover-foreground: oklch(0.22 0.04 240);
-  --primary: oklch(0.55 0.22 264);
-  --primary-foreground: oklch(0.98 0.01 250);
-  --secondary: oklch(0.92 0.02 240);
-  --secondary-foreground: oklch(0.22 0.04 240);
-  --muted: oklch(0.92 0.02 240);
-  --muted-foreground: oklch(0.45 0.03 240);
-  --accent: oklch(0.55 0.22 290);
-  --accent-foreground: oklch(0.98 0.01 250);
-  --destructive: oklch(0.5 0.2 27);
-  --destructive-foreground: oklch(0.98 0.01 250);
-  --border: oklch(0.85 0.02 240);
-  --input: oklch(0.85 0.02 240);
-  --ring: oklch(0.55 0.22 264);
-  --chart-1: oklch(0.48 0.22 264);
-  --chart-2: oklch(0.6 0.15 290);
-  --chart-3: oklch(0.4 0.15 220);
-  --chart-4: oklch(0.8 0.18 84);
-  --chart-5: oklch(0.7 0.18 70);
-  --sidebar: oklch(0.95 0.02 240);
-  --sidebar-foreground: oklch(0.22 0.04 240);
-  --sidebar-primary: oklch(0.55 0.22 264);
-  --sidebar-primary-foreground: oklch(0.98 0.01 250);
-  --sidebar-accent: oklch(0.92 0.02 240);
-  --sidebar-accent-foreground: oklch(0.22 0.04 240);
-  --sidebar-border: oklch(0.85 0.02 240);
-  --sidebar-ring: oklch(0.55 0.22 264);
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222.2 84% 4.9%;
+  --sidebar-primary: 221.2 83.2% 53.3%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 210 40% 96.1%;
+  --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+  --sidebar-border: 214.3 31.8% 91.4%;
+  --sidebar-ring: 221.2 83.2% 53.3%;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -138,15 +141,15 @@
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   body {
-    font-family: "Inter", "Outfit", system-ui, -apple-system, sans-serif;
-    background: linear-gradient(
+    background-color: var(--lg-bg-start);
+    background-image: linear-gradient(
       180deg,
       var(--lg-bg-start) 0%,
-      var(--lg-bg-mid) 40%,
+      var(--lg-bg-mid) 45%,
       var(--lg-bg-end) 100%
     );
     color: var(--lg-text-primary);
@@ -175,8 +178,8 @@
 
 .glass-panel {
   background: var(--lg-glass-bg);
-  backdrop-filter: blur(var(--lg-glass-blur)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--lg-glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(150%);
   border: 1px solid var(--lg-glass-border);
   border-radius: var(--lg-radius);
   box-shadow: var(--lg-glass-shadow), var(--lg-glass-inset);
@@ -184,8 +187,8 @@
 
 .glass-panel-strong {
   background: var(--lg-glass-bg-strong);
-  backdrop-filter: blur(var(--lg-glass-blur)) saturate(200%);
-  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(200%);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(160%);
   border: 1px solid var(--lg-glass-border);
   border-radius: var(--lg-radius);
   box-shadow: var(--lg-glass-shadow-strong), var(--lg-glass-inset);
@@ -259,19 +262,19 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lg-text-primary);
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(139, 124, 246, 0.4);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-glossy-outline:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(139, 124, 246, 0.7);
-  box-shadow: 0 6px 16px rgba(139, 124, 246, 0.2);
+  background: rgba(255, 255, 255, 0.52);
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
 }
 
 .btn-glossy-outline:active {

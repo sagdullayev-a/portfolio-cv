@@ -257,7 +257,7 @@ const AiChatBlock = memo(function AiChatBlock() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.15 }}
-              className="glass-card !rounded-xl px-5 py-4 flex items-center justify-between"
+              className="glass-panel-strong !rounded-xl px-5 py-4 flex items-center justify-between"
             >
               <span className="text-xs text-[var(--lg-text-tertiary)] uppercase tracking-wider font-medium">
                 {item.label}
@@ -274,7 +274,7 @@ const AiChatBlock = memo(function AiChatBlock() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
-            className="glass-card !rounded-xl px-5 py-4"
+            className="glass-panel-strong !rounded-xl px-5 py-4"
           >
             <p className="text-xs text-[var(--lg-text-tertiary)] uppercase tracking-wider font-medium mb-3">
               {t("chat.interests.title")}

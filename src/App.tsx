@@ -404,7 +404,7 @@ function AppContent() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.95 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-full mt-2 w-20 bg-white/90 backdrop-blur-md border border-white/60 rounded-xl shadow-lg shadow-sky-900/10 flex flex-col p-1 z-50"
+                  className="absolute right-0 top-full mt-2 w-20 glass-panel !rounded-xl flex flex-col p-1 z-50"
                 >
                   {LANGS.map((lang) => (
                     <button
@@ -740,7 +740,7 @@ function AppContent() {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="glass-panel w-full p-8 md:p-10 flex flex-col gap-8 relative overflow-hidden"
+                      className="glass-panel-strong w-full p-8 md:p-10 flex flex-col gap-8 relative overflow-hidden"
                     >
                       {/* Subtle glow orb behind stats */}
                       <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[var(--lg-accent-start)]/10 filter blur-xl pointer-events-none" />

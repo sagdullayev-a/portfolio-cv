@@ -729,15 +729,15 @@ export default function TechGraph() {
                           ? `1.5px solid ${tech.color}`
                           : "1px solid var(--lg-glass-border-subtle)",
                         background: isSelected
-                          ? "rgba(99, 102, 241, 0.22)"
+                          ? "rgba(99, 102, 241, 0.25)"
                           : isHovered
-                          ? "rgba(20, 24, 58, 0.75)"
-                          : "rgba(20, 24, 58, 0.45)",
-                        backdropFilter: "blur(12px)",
-                        WebkitBackdropFilter: "blur(12px)",
+                          ? "rgba(255, 255, 255, 0.55)"
+                          : "var(--glass-card-bg)",
+                        backdropFilter: "blur(14px)",
+                        WebkitBackdropFilter: "blur(14px)",
                         boxShadow: (isSelected || isHovered)
                           ? `0 0 25px 0 ${tech.color}55`
-                          : `0 4px 16px rgba(31, 38, 135, 0.05)`,
+                          : `0 4px 16px rgba(31, 38, 135, 0.08)`,
                       }}
                     >
                       <img
