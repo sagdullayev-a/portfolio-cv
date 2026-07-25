@@ -65,11 +65,12 @@
   --lg-text-secondary: #1F2F3E;
   --lg-text-tertiary: #3B4D60;
 
-  --lg-accent-start: #6366F1;
-  --lg-accent-end: #8B5CF6;
-  --lg-accent-start-btn: #4F52D6;
-  --lg-accent-end-btn: #7048D6;
-  --lg-accent-glow: rgba(99, 102, 241, 0.25);
+  --lg-accent-start: #0284C7;
+  --lg-accent-end: #06B6D4;
+  --lg-accent-start-btn: #0369A1;
+  --lg-accent-end-btn: #0891B2;
+  --lg-accent-glow: rgba(2, 132, 199, 0.25);
+  --lg-accent-solid: #0284C7;
 
   /* ── Custom Light Glass System CSS Variables ───── */
   --glass-bg-alpha: 0.30;
@@ -246,7 +247,7 @@
     var(--lg-accent-start-btn),
     var(--lg-accent-end-btn)
   );
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
   border: none;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -254,7 +255,7 @@
 
 .btn-glossy:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
 }
 
 .btn-glossy:active {
@@ -287,8 +288,8 @@
 .btn-glossy-outline:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(99, 102, 241, 0.7);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+  border-color: rgba(2, 132, 199, 0.7);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.25);
 }
 
 .btn-glossy-outline:active {
@@ -311,14 +312,14 @@
 .btn-glossy-outline:focus-visible {
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3), 0 4px 16px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.3), 0 4px 16px rgba(2, 132, 199, 0.25);
 }
 
 .glass-panel:focus-visible,
 .glass-card:focus-visible {
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), var(--lg-glass-shadow);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2), var(--lg-glass-shadow);
 }
 
 button:focus-visible,
@@ -326,28 +327,28 @@ button:focus-visible,
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 2px;
   border-radius: 8px;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.25);
 }
 
 a:focus-visible {
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 2px;
   border-radius: 4px;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
 }
 
 input:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 0px;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
 }
 
 [tabindex]:focus-visible {
   outline: 2px solid var(--lg-accent-start);
   outline-offset: 2px;
   border-radius: 8px;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
 }
 
 /* ═══════════════════════════════════════════════════════════════

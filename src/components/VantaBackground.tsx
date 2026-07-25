@@ -2,13 +2,13 @@
  * VantaBackground — full-screen Vanta.js CLOUDS animated backdrop.
  *
  * Renders persistently behind all page content (position: fixed; inset: 0; z-index: -1).
- * Colors are precisely matched to the site's dark Cosmic CSS token palette:
+ * Colors are precisely matched to the site's Sunset Sky CSS token palette:
  *
- *   --lg-bg-end:       #06081B  → 0x06081B  (deepest black-navy)
- *   --lg-bg-start:     #0B0E2A  → 0x0B0E2A  (deep navy)
- *   --lg-bg-mid:       #0D1036  → 0x0D1036  (dark indigo-navy)
- *   --lg-accent-start: #6366F1  → 0x6366F1  (indigo)
- *   --lg-accent-end:   #8B5CF6  → 0x8B5CF6  (violet)
+ *   --lg-bg-start:     #68B8D7  → 0x68B8D7  (light sky blue)
+ *   --lg-bg-mid:       #8ECBE0  → 0x8ECBE0  (sky blue)
+ *   --lg-bg-end:       #ADC1DE  → 0xADC1DE  (cloud blue-gray)
+ *   --lg-accent-start: #0284C7  → 0x0284C7  (deep sky blue)
+ *   --lg-accent-end:   #06B6D4  → 0x06B6D4  (cyan)
  *
  * No scroll-reactivity or camera manipulation is applied — this is the stable
  * base version. Scroll-reactivity can be layered in a separate step.

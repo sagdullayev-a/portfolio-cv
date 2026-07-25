@@ -653,7 +653,7 @@ export default function TechGraph() {
                     <span
                       key={p}
                       className="text-[10px] font-medium px-2 py-0.5 rounded-full"
-                      style={{ background: "rgba(99,102,241,0.08)", color: "var(--lg-accent-start)" }}
+                      style={{ background: "rgba(2,132,199,0.12)", color: "var(--lg-accent-start)" }}
                     >
                       {tp(p)}
                     </span>
@@ -683,7 +683,7 @@ export default function TechGraph() {
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: "radial-gradient(ellipse at center, rgba(99,102,241,0.06) 0%, transparent 70%)",
+                background: "radial-gradient(ellipse at center, rgba(2,132,199,0.10) 0%, transparent 70%)",
               }}
             />
 
@@ -729,7 +729,7 @@ export default function TechGraph() {
                           ? `1.5px solid ${tech.color}`
                           : "1px solid var(--lg-glass-border-subtle)",
                         background: isSelected
-                          ? "rgba(99, 102, 241, 0.25)"
+                          ? "rgba(2, 132, 199, 0.3)"
                           : isHovered
                           ? "rgba(255, 255, 255, 0.55)"
                           : "var(--glass-card-bg)",

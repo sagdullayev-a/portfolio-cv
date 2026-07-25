@@ -135,7 +135,7 @@ const AiChatBlock = memo(function AiChatBlock() {
             </div>
             <span
               className="text-[10px] uppercase tracking-[0.3em] font-mono px-3 py-1 rounded-full"
-              style={{ background: "rgba(99,102,241,0.08)", color: "var(--lg-accent-start)" }}
+              style={{ background: "rgba(2,132,199,0.12)", color: "var(--lg-accent-start)" }}
             >
               {t("chat.mode")}
             </span>
@@ -145,7 +145,7 @@ const AiChatBlock = memo(function AiChatBlock() {
           <div
             ref={chatRef}
             className="space-y-4 max-h-[340px] overflow-y-auto pr-2 mb-6"
-            style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(99,102,241,0.2) transparent" }}
+            style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(2,132,199,0.25) transparent" }}
           >
             <AnimatePresence>
               {messages.map((msg, i) => (
@@ -208,7 +208,7 @@ const AiChatBlock = memo(function AiChatBlock() {
                   className={`px-4 py-2.5 sm:py-2 text-xs font-medium rounded-full transition-all duration-300 min-h-[40px] sm:min-h-0 flex items-center justify-center cursor-pointer ${
                     askedQuestions.has(i)
                       ? "opacity-40 cursor-not-allowed glass-card"
-                      : "glass-card hover:!bg-[rgba(99,102,241,0.1)] text-[var(--lg-text-primary)]"
+                      : "glass-card hover:!bg-[rgba(2,132,199,0.12)] text-[var(--lg-text-primary)]"
                   }`}
                 >
                   {item.q}
@@ -283,7 +283,7 @@ const AiChatBlock = memo(function AiChatBlock() {
               {interestTags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] font-bold px-3 py-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/15 text-indigo-900 shadow-sm"
+                  className="text-[11px] font-bold px-3 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/15 text-sky-950 shadow-sm"
                 >
                   {tag}
                 </span>

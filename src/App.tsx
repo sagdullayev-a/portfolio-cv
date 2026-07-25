@@ -376,7 +376,7 @@ function AppContent() {
             className="flex items-center gap-2 pr-3 border-r border-slate-300/40 cursor-pointer select-none"
             style={{ transformOrigin: "center" }}
           >
-            <img src="/assets/logo.jpg" alt="Logo" className="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-500/20" />
+            <img src="/assets/logo.jpg" alt="Logo" className="w-7 h-7 rounded-full object-cover ring-2 ring-[var(--lg-accent-start)]/30" />
             <span className="text-[10px] md:text-xs tracking-[0.2em] text-[var(--lg-text-primary)] uppercase font-bold whitespace-nowrap">
               HAN
             </span>
@@ -535,10 +535,10 @@ function AppContent() {
                     <svg className="w-full h-full opacity-35 max-w-5xl max-h-[80vh]" viewBox="0 0 1000 600" fill="none">
                       <ellipse cx="500" cy="300" rx="360" ry="140" stroke="rgba(70, 90, 120, 0.25)" strokeWidth="1.2" transform="rotate(-12 500 300)" />
                       <ellipse cx="500" cy="300" rx="420" ry="170" stroke="rgba(70, 90, 120, 0.15)" strokeWidth="1.2" strokeDasharray="3 6" transform="rotate(8 500 300)" />
-                      <circle cx="210" cy="220" r="2.5" fill="rgba(99, 102, 241, 0.6)" className="animate-pulse" />
-                      <circle cx="790" cy="380" r="3" fill="rgba(139, 92, 246, 0.6)" className="animate-pulse" />
-                      <circle cx="500" cy="160" r="1.5" fill="rgba(99, 102, 241, 0.5)" />
-                      <circle cx="450" cy="440" r="2" fill="rgba(139, 92, 246, 0.5)" />
+                      <circle cx="210" cy="220" r="2.5" fill="rgba(2, 132, 199, 0.6)" className="animate-pulse" />
+                      <circle cx="790" cy="380" r="3" fill="rgba(6, 182, 212, 0.6)" className="animate-pulse" />
+                      <circle cx="500" cy="160" r="1.5" fill="rgba(2, 132, 199, 0.5)" />
+                      <circle cx="450" cy="440" r="2" fill="rgba(6, 182, 212, 0.5)" />
                     </svg>
                   </div>
 
@@ -721,7 +721,7 @@ function AppContent() {
                             gsap.to(window, { duration: 1, scrollTo: { y: target, offsetY: 70 }, ease: "power2.out" });
                           }
                         }}
-                        className="group relative w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 cursor-pointer font-semibold uppercase tracking-wider text-xs rounded-full bg-gradient-to-r from-[var(--lg-accent-start)] to-[var(--lg-accent-end)] text-white shadow-lg shadow-indigo-500/20 transition-all duration-300 hover:scale-105 hover:shadow-indigo-500/40"
+                        className="group relative w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 cursor-pointer font-semibold uppercase tracking-wider text-xs rounded-full bg-gradient-to-r from-[var(--lg-accent-start)] to-[var(--lg-accent-end)] text-white shadow-lg shadow-sky-500/20 transition-all duration-300 hover:scale-105 hover:shadow-sky-500/40"
                       >
                         <span className="relative z-10 flex items-center gap-2">
                           {t("hero.explore")}

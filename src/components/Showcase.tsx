@@ -79,7 +79,7 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
       target="_blank"
       rel="noopener noreferrer"
       className="group glass-card overflow-hidden
-      hover:!shadow-[0_12px_40px_rgba(99,102,241,0.12)] transition-all duration-500
+      hover:!shadow-[0_12px_40px_rgba(2,132,199,0.2)] transition-all duration-500
       hover:-translate-y-2 cursor-pointer block text-left"
     >
       <div className="relative h-48 overflow-hidden bg-white/10">
@@ -147,7 +147,7 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
   return (
     <div
       className="group glass-card overflow-hidden
-      hover:!shadow-[0_12px_40px_rgba(99,102,241,0.12)] transition-all duration-500
+      hover:!shadow-[0_12px_40px_rgba(2,132,199,0.2)] transition-all duration-500
       hover:-translate-y-2"
     >
       <div className="relative h-48 overflow-hidden bg-white/10">
@@ -285,7 +285,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
               width: "calc(33.333% - 4px)",
               left: activePillLeft,
               background: "linear-gradient(135deg, var(--lg-accent-start), var(--lg-accent-end))",
-              boxShadow: "0 4px 16px rgba(99,102,241,0.25)",
+              boxShadow: "0 4px 16px rgba(2,132,199,0.3)",
             }}
           />
           {tabIds.map((tabId) => (

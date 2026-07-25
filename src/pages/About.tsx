@@ -497,7 +497,7 @@ export default function About() {
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full max-w-4xl h-[500px] sm:h-[550px] md:h-[600px] glass-panel-strong overflow-hidden group"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-transparent to-transparent pointer-events-none" />
 
           {/* HEADER */}
           <div className="relative z-20 flex items-center justify-center px-6 py-6 sm:py-8 border-b border-[var(--lg-glass-border-subtle)] bg-white/5 backdrop-blur-2xl">
@@ -565,12 +565,12 @@ export default function About() {
                 {/* Modal Header */}
                 <div
                   className="flex items-center justify-between px-6 py-5 border-b"
-                  style={{ borderColor: "rgba(139, 124, 246, 0.15)" }}
+                  style={{ borderColor: "rgba(2, 132, 199, 0.15)" }}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center"
-                      style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shadow-md"
+                      style={{ background: "linear-gradient(135deg, var(--lg-accent-start), var(--lg-accent-end))" }}
                     >
                       <FileText size={16} className="text-white" />
                     </div>
@@ -602,10 +602,10 @@ export default function About() {
                         className="w-full flex items-center gap-4 px-5 py-4 rounded-xl text-left transition-all duration-200 group relative overflow-hidden"
                         style={{
                           background: isCurrentLang
-                            ? "linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08))"
+                            ? "linear-gradient(135deg, rgba(2,132,199,0.15), rgba(6,182,212,0.12))"
                             : "rgba(255, 255, 255, 0.6)",
                           border: isCurrentLang
-                            ? "1px solid rgba(99, 102, 241, 0.4)"
+                            ? "1px solid rgba(2, 132, 199, 0.4)"
                             : "1px solid rgba(255, 255, 255, 0.8)",
                         }}
                         onMouseEnter={(e) => {
