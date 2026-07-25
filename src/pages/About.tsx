@@ -187,7 +187,7 @@ const RESUME_TRANSLATIONS: Record<LangKey, Record<string, string>> = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// HTML TEMPLATE GENERATOR
+// HTML TEMPLATE GENERATOR — Light Sky Glassmorphism Theme (Full-Screen Pages)
 // ─────────────────────────────────────────────────────────────
 function buildResumeHTML(langKey: LangKey, photoBase64: string): string {
   const tr = RESUME_TRANSLATIONS[langKey];
@@ -196,182 +196,573 @@ function buildResumeHTML(langKey: LangKey, photoBase64: string): string {
 <html lang="${langKey.toLowerCase()}">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${tr.title}</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter','Segoe UI',sans-serif;background:#020412;padding:28px 20px;min-height:100vh;color:#e2e8f0}
-  .page{max-width:900px;margin:0 auto}
-  .resume-wrapper{background:#0d0f26;border:1px solid rgba(139,124,246,.2);border-radius:16px;padding:44px;box-shadow:0 20px 50px rgba(5,6,20,.8)}
-  /* ── Header ── */
-  .header{background:rgba(11,14,42,.4);border:1px solid rgba(139,124,246,.15);border-radius:14px;padding:36px;display:flex;gap:36px;align-items:center;margin-bottom:40px}
-  .profile-photo{width:120px;height:120px;border-radius:50%;border:3px solid #6366f1;box-shadow:0 0 20px rgba(99,102,241,.35);flex-shrink:0;object-fit:cover}
-  .header-content h1{font-family:'Outfit',sans-serif;font-size:32px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#fff,#c7d2fe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
-  .header-content .title{font-family:'Outfit',sans-serif;font-size:13px;color:#8b5cf6;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}
-  .contact-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(20,24,58,.35);border-radius:8px;border:1px solid rgba(139,124,246,.12)}
-  .contact-icon{font-size:13px;color:#8b5cf6;min-width:16px}
-  .contact-item a,.contact-item span{color:#a8add1;text-decoration:none;word-break:break-all;font-size:12px}
-  /* ── Section ── */
-  .content{display:flex;flex-direction:column;gap:36px}
-  .section{}
-  .section-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:12px;letter-spacing:1.5px;text-transform:uppercase}
-  .section-title::before{content:'';width:4px;height:16px;background:#6366f1;border-radius:2px;display:inline-block;flex-shrink:0}
-  .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(99,102,241,.4),transparent)}
-  /* ── Personal details ── */
-  .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}
-  /* ── Summary ── */
-  .summary-text{color:#a8add1;line-height:1.8;font-size:13px;background:rgba(20,24,58,.35);padding:20px;border:1px solid rgba(139,124,246,.15);border-left:4px solid #6366f1;border-radius:12px}
-  /* ── Skills ── */
-  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .skill-cat{background:rgba(20,24,58,.35);padding:18px;border-radius:12px;border:1px solid rgba(139,124,246,.15)}
-  .skill-cat h3{font-family:'Outfit',sans-serif;color:#fff;font-size:12px;font-weight:600;text-transform:uppercase;margin-bottom:14px;letter-spacing:.5px}
-  .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
-  .skill-tag{background:rgba(99,102,241,.08);color:#e2e8f0;padding:6px 14px;border-radius:30px;font-size:11px;font-weight:500;border:1px solid rgba(99,102,241,.25)}
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #68B8D7 0%, #8ECBE0 45%, #ADC1DE 100%);
+    background-attachment: fixed;
+    color: #101E2C;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Floating Top Navigation Bar ── */
+  .floating-nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(16, 30, 44, 0.15);
+  }
+
+  .nav-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1F2F3E;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nav-btn:hover {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0284C7;
+  }
+
+  .nav-btn.print-btn {
+    background: linear-gradient(135deg, #0284C7, #06B6D4);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+  }
+
+  .nav-btn.print-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+  }
+
+  /* ── Page Section Container ── */
+  .resume-page {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px 40px;
+  }
+
+  .glass-card-panel {
+    width: 100%;
+    max-width: 920px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    padding: 36px 40px;
+    box-shadow: 0 16px 48px rgba(31, 38, 135, 0.08);
+  }
+
+  /* ── Header Area ── */
+  .header {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding-bottom: 28px;
+    border-b: 1px solid rgba(2, 132, 199, 0.15);
+    margin-bottom: 28px;
+  }
+
+  .profile-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+
+  .header-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #101E2C;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header-content .title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    color: #0284C7;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 11.5px;
+    color: #1F2F3E;
+  }
+
+  .contact-icon {
+    font-size: 13px;
+    color: #0284C7;
+    flex-shrink: 0;
+  }
+
+  .contact-item a, .contact-item span {
+    color: #1F2F3E;
+    text-decoration: none;
+    word-break: break-all;
+    font-size: 11.5px;
+  }
+
+  /* ── Section Titles ── */
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #101E2C;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 14px;
+    background: linear-gradient(135deg, #0284C7, #06B6D4);
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(2, 132, 199, 0.3), transparent);
+  }
+
+  /* ── Personal Details & Summary ── */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .summary-box {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-left: 4px solid #0284C7;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #1F2F3E;
+  }
+
+  /* ── Technical Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .skill-cat {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .skill-cat h3 {
+    font-family: 'Outfit', sans-serif;
+    color: #0284C7;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    background: rgba(2, 132, 199, 0.12);
+    color: #034694;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+  }
+
   /* ── Projects ── */
-  .project{background:rgba(20,24,58,.35);padding:18px;border-radius:12px;border:1px solid rgba(139,124,246,.15);border-left:4px solid #6366f1;margin-bottom:12px}
-  .project:last-child{margin-bottom:0}
-  .project h3{font-family:'Outfit',sans-serif;color:#fff;font-size:14px;font-weight:600;margin-bottom:8px}
-  .project p{color:#a8add1;font-size:12px;line-height:1.6;margin-top:4px}
+  .project-card {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-left: 4px solid #06B6D4;
+    margin-bottom: 10px;
+  }
+
+  .project-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .project-card h3 {
+    font-family: 'Outfit', sans-serif;
+    color: #101E2C;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .project-card p {
+    color: #3B4D60;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
   /* ── Timeline ── */
-  .timeline{padding-left:26px;border-left:2px solid rgba(99,102,241,.3)}
-  .tl-item{position:relative;margin-bottom:20px}
-  .tl-item:last-child{margin-bottom:0}
-  .tl-dot{position:absolute;left:-33px;top:4px;width:11px;height:11px;border-radius:50%;background:#6366f1;border:2px solid #0d0f26;box-shadow:0 0 8px rgba(99,102,241,.8)}
-  .tl-date{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:#8b5cf6;margin-bottom:5px}
-  .tl-content{background:rgba(20,24,58,.35);padding:14px 16px;border-radius:10px;border:1px solid rgba(139,124,246,.12);color:#a8add1;font-size:12px;line-height:1.6}
+  .timeline {
+    padding-left: 20px;
+    border-left: 2px solid rgba(2, 132, 199, 0.3);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .tl-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0284C7;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 8px rgba(2, 132, 199, 0.4);
+  }
+
+  .tl-date {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0284C7;
+    margin-bottom: 3px;
+  }
+
+  .tl-content {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #1F2F3E;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
   /* ── Strengths ── */
-  .strengths-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .strength-item{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(20,24,58,.35);border-radius:12px;border:1px solid rgba(139,124,246,.15)}
-  .strength-icon{color:#8b5cf6;font-size:16px;font-weight:700}
-  .strength-item p{color:#a8add1;font-size:12px;font-weight:500}
-  /* ── Objective ── */
-  .objective-box{background:rgba(20,24,58,.35);border:1px solid rgba(139,124,246,.15);border-left:4px solid #6366f1;color:#a8add1;padding:20px;border-radius:12px;font-size:13px;line-height:1.8}
-  /* ── Family ── */
-  .table-wrap{width:100%;overflow-x:auto;margin-top:12px}
-  table{width:100%;border-collapse:collapse;font-size:11px;color:#a8add1;min-width:600px}
-  th,td{padding:10px 12px;border-bottom:1px solid rgba(139,124,246,.15);vertical-align:top;text-align:left}
-  th{color:#fff;font-family:'Outfit',sans-serif;text-transform:uppercase;font-size:10px;background:rgba(11,14,42,.3);font-weight:600}
-  tr:last-child td{border-bottom:none}
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .strength-icon {
+    color: #0284C7;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .strength-item p {
+    color: #1F2F3E;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  /* ── Family Table ── */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    color: #1F2F3E;
+  }
+
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.15);
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    color: #101E2C;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    font-size: 9.5px;
+    background: rgba(2, 132, 199, 0.1);
+    font-weight: 700;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ── Print Media Optimization ── */
+  @media print {
+    html {
+      scroll-snap-type: none;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+    }
+    .floating-nav {
+      display: none !important;
+    }
+    .resume-page {
+      min-height: auto !important;
+      height: 100vh !important;
+      page-break-after: always !important;
+      page-break-inside: avoid !important;
+      padding: 20px !important;
+      display: block !important;
+    }
+    .glass-card-panel {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      border-radius: 0 !important;
+      padding: 20px !important;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="page">
-<div class="resume-wrapper">
 
-<!-- HEADER -->
-<div class="header">
-  <img src="${photoBase64}" class="profile-photo" alt="Azizxon Sagdullayev">
-  <div class="header-content">
-    <h1>Azizxon Sagdullayev</h1>
-    <p class="title">${tr.roleSubtitle}</p>
-    <div class="contact-grid">
-      <div class="contact-item"><span class="contact-icon">🏠</span><span>Guliston, Sirdaryo, Uzbekistan</span></div>
-      <div class="contact-item"><span class="contact-icon">✉</span><a href="https://mail.google.com/mail/?view=cm&fs=1&to=azizhon.sagdullayev@gmail.com" target="_blank" rel="noopener noreferrer">azizhon.sagdullayev@gmail.com</a></div>
-      <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+998994746484">+998 99 474 64 84</a></div>
-      <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+998900916484">+998 90 091 64 84 (alt)</a></div>
-      <div class="contact-item"><span class="contact-icon">🌐</span><a href="https://sagdullayev.uz">sagdullayev.uz</a></div>
-      <div class="contact-item"><span class="contact-icon">🐙</span><a href="https://github.com/sagdullayev-a">sagdullayev-a</a></div>
-    </div>
-  </div>
-</div>
+<!-- Floating Top Navigation -->
+<nav class="floating-nav" aria-label="Page navigation">
+  <button onclick="document.getElementById('page1').scrollIntoView({behavior:'smooth'})" class="nav-btn">Page 1</button>
+  <button onclick="document.getElementById('page2').scrollIntoView({behavior:'smooth'})" class="nav-btn">Page 2</button>
+  <button onclick="document.getElementById('page3').scrollIntoView({behavior:'smooth'})" class="nav-btn">Page 3</button>
+  <button onclick="window.print()" class="nav-btn print-btn">🖨 Print / PDF</button>
+</nav>
 
-<!-- PERSONAL DETAILS -->
-<section class="section" style="margin-bottom:36px">
-  <h2 class="section-title">${tr.personalDetails}</h2>
-  <div class="details-grid">
-    <div class="contact-item"><span class="contact-icon">👤</span><span><b>${tr.fullName}:</b> Sagdullayev Azizxon Ulug'bek o'g'li</span></div>
-    <div class="contact-item"><span class="contact-icon">📅</span><span><b>${tr.dob}:</b> 14.02.2006</span></div>
-    <div class="contact-item"><span class="contact-icon">🌍</span><span><b>${tr.nationality}:</b> ${tr.nationalityVal}</span></div>
-    <div class="contact-item"><span class="contact-icon">📍</span><span><b>${tr.pob}:</b> ${tr.placeOfBirthVal}</span></div>
-  </div>
-</section>
-
-<div class="content">
-
-<!-- SUMMARY -->
-<section class="section">
-  <h2 class="section-title">${tr.professionalSummary}</h2>
-  <div class="summary-text">${tr.summaryText}</div>
-</section>
-
-<!-- SKILLS -->
-<section class="section">
-  <h2 class="section-title">${tr.technicalSkills}</h2>
-  <div class="skills-grid">
-    <div class="skill-cat">
-      <h3>${tr.skillFrontend}</h3>
-      <div class="skill-tags">
-        <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">React.js</span><span class="skill-tag">Next.js</span><span class="skill-tag">Tailwind CSS</span>
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE 1: Header + Personal Details + Summary
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="page1" class="resume-page">
+  <div class="glass-card-panel">
+    <!-- HEADER -->
+    <div class="header">
+      <img src="${photoBase64}" class="profile-photo" alt="Azizxon Sagdullayev">
+      <div class="header-content">
+        <h1>Azizxon Sagdullayev</h1>
+        <p class="title">${tr.roleSubtitle}</p>
+        <div class="contact-grid">
+          <div class="contact-item"><span class="contact-icon">🏠</span><span>Guliston, Sirdaryo, Uzbekistan</span></div>
+          <div class="contact-item"><span class="contact-icon">✉</span><a href="https://mail.google.com/mail/?view=cm&fs=1&to=azizhon.sagdullayev@gmail.com" target="_blank" rel="noopener noreferrer">azizhon.sagdullayev@gmail.com</a></div>
+          <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+998994746484">+998 99 474 64 84</a></div>
+          <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+998900916484">+998 90 091 64 84 (alt)</a></div>
+          <div class="contact-item"><span class="contact-icon">🌐</span><a href="https://sagdullayev.uz" target="_blank" rel="noopener noreferrer">sagdullayev.uz</a></div>
+          <div class="contact-item"><span class="contact-icon">🐙</span><a href="https://github.com/sagdullayev-a" target="_blank" rel="noopener noreferrer">sagdullayev-a</a></div>
+        </div>
       </div>
     </div>
-    <div class="skill-cat">
-      <h3>${tr.skillBackend}</h3>
-      <div class="skill-tags">
-        <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Prisma ORM</span>
+
+    <!-- PERSONAL DETAILS -->
+    <div class="section">
+      <h2 class="section-title">${tr.personalDetails}</h2>
+      <div class="details-grid">
+        <div class="contact-item"><span class="contact-icon">👤</span><span><b>${tr.fullName}:</b> Sagdullayev Azizxon Ulug'bek o'g'li</span></div>
+        <div class="contact-item"><span class="contact-icon">📅</span><span><b>${tr.dob}:</b> 14.02.2006</span></div>
+        <div class="contact-item"><span class="contact-icon">🌍</span><span><b>${tr.nationality}:</b> ${tr.nationalityVal}</span></div>
+        <div class="contact-item"><span class="contact-icon">📍</span><span><b>${tr.pob}:</b> ${tr.placeOfBirthVal}</span></div>
       </div>
     </div>
-    <div class="skill-cat">
-      <h3>${tr.languages}</h3>
-      <div class="skill-tags"><span class="skill-tag">${tr.langLevel}</span></div>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <div class="section">
+      <h2 class="section-title">${tr.professionalSummary}</h2>
+      <div class="summary-box">${tr.summaryText}</div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="section">
-  <h2 class="section-title">${tr.projects}</h2>
-  <div class="project"><h3>${tr.proj1name}</h3><p>• ${tr.proj1desc1}</p><p>• ${tr.proj1desc2}</p></div>
-  <div class="project"><h3>${tr.proj2name}</h3><p>• ${tr.proj2desc1}</p><p>• ${tr.proj2desc2}</p></div>
-  <div class="project"><h3>${tr.proj3name}</h3><p>• ${tr.proj3desc1}</p><p>• ${tr.proj3desc2}</p></div>
-</section>
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE 2: Technical Skills + Projects + Education Timeline
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="page2" class="resume-page">
+  <div class="glass-card-panel">
+    <!-- SKILLS -->
+    <div class="section">
+      <h2 class="section-title">${tr.technicalSkills}</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h3>${tr.skillFrontend}</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">React.js</span><span class="skill-tag">Next.js</span><span class="skill-tag">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>${tr.skillBackend}</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Prisma ORM</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>${tr.languages}</h3>
+          <div class="skill-tags"><span class="skill-tag">${tr.langLevel}</span></div>
+        </div>
+      </div>
+    </div>
 
-<!-- EDUCATION TIMELINE -->
-<section class="section">
-  <h2 class="section-title">${tr.timeline}</h2>
-  <div class="timeline">
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">09.2013 – 05.2017</div><div class="tl-content">${tr.school28}</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">09.2017 – 05.2024</div><div class="tl-content">${tr.school11}</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">10.2024 – ${tr.presently}</div><div class="tl-content"><b>${tr.pdp}</b></div></div>
+    <!-- PROJECTS -->
+    <div class="section">
+      <h2 class="section-title">${tr.projects}</h2>
+      <div class="project-card"><h3>${tr.proj1name}</h3><p>• ${tr.proj1desc1}</p><p>• ${tr.proj1desc2}</p></div>
+      <div class="project-card"><h3>${tr.proj2name}</h3><p>• ${tr.proj2desc1}</p><p>• ${tr.proj2desc2}</p></div>
+      <div class="project-card"><h3>${tr.proj3name}</h3><p>• ${tr.proj3desc1}</p><p>• ${tr.proj3desc2}</p></div>
+    </div>
+
+    <!-- EDUCATION TIMELINE -->
+    <div class="section">
+      <h2 class="section-title">${tr.timeline}</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">09.2013 – 05.2017</div><div class="tl-content">${tr.school28}</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">09.2017 – 05.2024</div><div class="tl-content">${tr.school11}</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">10.2024 – ${tr.presently}</div><div class="tl-content"><b>${tr.pdp}</b></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- KEY STRENGTHS -->
-<section class="section">
-  <h2 class="section-title">${tr.keyStrengths}</h2>
-  <div class="strengths-grid">
-    <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength1}</p></div>
-    <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength2}</p></div>
-    <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength3}</p></div>
-    <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength4}</p></div>
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE 3: Key Strengths + Objective + Family Background
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="page3" class="resume-page">
+  <div class="glass-card-panel">
+    <!-- KEY STRENGTHS -->
+    <div class="section">
+      <h2 class="section-title">${tr.keyStrengths}</h2>
+      <div class="strengths-grid">
+        <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength1}</p></div>
+        <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength2}</p></div>
+        <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength3}</p></div>
+        <div class="strength-item"><span class="strength-icon">✔</span><p>${tr.strength4}</p></div>
+      </div>
+    </div>
+
+    <!-- CAREER OBJECTIVE -->
+    <div class="section">
+      <h2 class="section-title">${tr.careerObjective}</h2>
+      <div class="summary-box" style="border-left-color:#06B6D4">${tr.objectiveText}</div>
+    </div>
+
+    <!-- FAMILY BACKGROUND -->
+    <div class="section">
+      <h2 class="section-title">${tr.familyBackground}</h2>
+      <p style="font-size:11px;color:#0284C7;margin-bottom:8px;font-style:italic font-weight:600">${tr.showFamily}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>${tr.relationship}</th><th>${tr.name}</th><th>${tr.birthPlaceYear}</th><th>${tr.workplaceRole}</th><th>${tr.residence}</th></tr></thead>
+          <tbody>
+            <tr><td><b>${tr.father}</b></td><td>Sagdullayev Ulug'bek Sulaymonovich</td><td>26.12.1974, Sirdaryo v., Boyovut t.</td><td>${tr.fatherJob}</td><td>${tr.fatherAddress}</td></tr>
+            <tr><td><b>${tr.mother}</b></td><td>Sagdullayeva Mutabar Sharobiddinovna (Mamajonova)</td><td>18.12.1978, Sirdaryo t.</td><td>${tr.motherJob}</td><td>${tr.motherAddress}</td></tr>
+            <tr><td><b>${tr.brother}</b></td><td>Sagdullayev Asilbek Ulug'bek o'g'li</td><td>28.03.2000, Boyovut t.</td><td>${tr.brotherJob}</td><td>${tr.brotherAddress}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- CAREER OBJECTIVE -->
-<section class="section">
-  <h2 class="section-title">${tr.careerObjective}</h2>
-  <div class="objective-box">${tr.objectiveText}</div>
-</section>
-
-<!-- FAMILY BACKGROUND -->
-<section class="section">
-  <h2 class="section-title">${tr.familyBackground}</h2>
-  <p style="font-size:12px;color:#8b5cf6;margin-bottom:10px;font-style:italic">${tr.showFamily}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>${tr.relationship}</th><th>${tr.name}</th><th>${tr.birthPlaceYear}</th><th>${tr.workplaceRole}</th><th>${tr.residence}</th></tr></thead>
-      <tbody>
-        <tr><td><b>${tr.father}</b></td><td>Sagdullayev Ulug'bek Sulaymonovich</td><td>26.12.1974, Sirdaryo v., Boyovut t.</td><td>${tr.fatherJob}</td><td>${tr.fatherAddress}</td></tr>
-        <tr><td><b>${tr.mother}</b></td><td>Sagdullayeva Mutabar Sharobiddinovna (Mamajonova)</td><td>18.12.1978, Sirdaryo t.</td><td>${tr.motherJob}</td><td>${tr.motherAddress}</td></tr>
-        <tr><td><b>${tr.brother}</b></td><td>Sagdullayev Asilbek Ulug'bek o'g'li</td><td>28.03.2000, Boyovut t.</td><td>${tr.brotherJob}</td><td>${tr.brotherAddress}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-</div><!-- /content -->
-</div><!-- /resume-wrapper -->
-</div><!-- /page -->
 </body>
 </html>`;
 }
