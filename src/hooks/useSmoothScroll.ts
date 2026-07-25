@@ -11,8 +11,8 @@ export function useSmoothScroll() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
-    // 2. On low-performance tier or mobile screens, keep native smooth scroll to prevent GPU jank
-    const isMobile = window.innerWidth < 768;
+    // 2. On low-performance tier or mobile screens / touch pointers, keep native smooth scroll to prevent GPU jank
+    const isMobile = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
     if (tier === "low" || isMobile) return;
 
     // 3. Initialize Lenis momentum smooth scroll on desktop
