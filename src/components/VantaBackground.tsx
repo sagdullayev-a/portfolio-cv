@@ -26,23 +26,23 @@ export default function VantaBackground() {
     if (effectRef.current || !containerRef.current) return;
 
     effectRef.current = CLOUDS({
-      el:            containerRef.current,
+      el: containerRef.current,
       THREE,
       mouseControls: true,
       touchControls: true,
-      gyroControls:  false,
-      minHeight:     200.0,
-      minWidth:      200.0,
-      scale:         1.0,
-      scaleMobile:   1.0,
-      backgroundColor:  0xffffff,
-      skyColor:         0x68b8d7,
-      cloudColor:       0xf0f6fa,
-      cloudShadowColor: 0x829bb5,
-      sunColor:         0xffffff,
-      sunGlareColor:    0xfff5e6,
-      sunlightColor:    0xfff0db,
-      speed:            1,
+      gyroControls: false,
+      minHeight: 200.0,
+      minWidth: 200.0,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      backgroundColor: 0xffffff,
+      skyColor: 0x68b8d7,
+      cloudColor: 0xadc1de,
+      cloudShadowColor: 0x183550,
+      sunColor: 0xff9919,
+      sunGlareColor: 0xff6633,
+      sunlightColor: 0xff9933,
+      speed: 0.7,
     });
 
     return () => {
@@ -57,10 +57,10 @@ export default function VantaBackground() {
     <div
       ref={containerRef}
       style={{
-        position:        "fixed",
-        inset:           0,
-        zIndex:          -1,
-        pointerEvents:   "none",
+        position: "fixed",
+        inset: 0,
+        zIndex: -1,
+        pointerEvents: "none",
         backgroundColor: "#68b8d7",
       }}
       aria-hidden="true"
