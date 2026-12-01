@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, lazy, Suspense, memo } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import useMobileLayout from "@/hooks/useMobileLayout";
+import { ArrowUpRight } from "lucide-react";
+import { usePerformanceTier } from "@/context/PerformanceContext";
 
 interface FrontendDeveloperSectionProps {
   onBandCardToggle?: (isOpen: boolean) => void;
@@ -13,6 +16,10 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
   onBandCardToggle,
 }: FrontendDeveloperSectionProps) {
   const { t } = useTranslation();
+  const mobile = useMobileLayout();
+  const tier = usePerformanceTier();
+  const lightCard = mobile || tier === "low";
+  const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
 
@@ -23,14 +30,15 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
   const navigate = useNavigate();
 
   const handleToggleCard = () => {
-    setShowCard((prev) => {
-      const next = !prev;
-      onBandCardToggle?.(next);
-      return next;
-    });
+    const next = !showCard;
+    setShowCard(next);
   };
 
   useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    onBandCardToggle?.(showCard && !lightCard);
+    return () => onBandCardToggle?.(false);
+  }, [showCard, lightCard, onBandCardToggle]);
 
   // page exit → navigate after animation
   useEffect(() => {
@@ -71,14 +79,14 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
         duration: 1.8,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="relative w-full overflow-hidden flex items-center px-4 sm:px-8 md:px-16 lg:px-24 py-16 md:py-24 select-none"
+      className={`relative w-full overflow-hidden flex flex-col md:flex-row items-center px-4 sm:px-8 md:px-16 lg:px-24 py-16 md:py-24 select-none ${tier === "low" ? "light-profile-section" : ""}`}
     >
-      <div className="relative z-40 w-full max-w-6xl mx-auto pointer-events-none">
+      <div className="frontend-content relative z-40 w-full max-w-6xl mx-auto pointer-events-none">
         {/* TEXT */}
         <div className="relative max-w-2xl pointer-events-none">
         <motion.div className="flex items-center mb-6">
           <motion.span
-            animate={{
+            animate={mobile ? { width: "auto" } : {
               width: ["0ch", "32ch", "32ch", "0ch"],
             }}
             transition={{
@@ -93,7 +101,7 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
           </motion.span>
 
           <motion.span
-            animate={{ opacity: [1, 0, 1] }}
+            animate={mobile ? { opacity: 0 } : { opacity: [1, 0, 1] }}
             transition={{
               duration: 0.8,
               repeat: Infinity,
@@ -113,7 +121,7 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
                 : { opacity: 0, scale: 0.85, y: 50 }
             }
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-extrabold leading-[1.05] tracking-tight text-[var(--lg-text-primary)] text-[clamp(56px,9vw,120px)]"
+            className="font-extrabold leading-[1.05] tracking-tight text-[var(--lg-text-primary)] text-[clamp(40px,9vw,120px)]"
           >
             {t("frontendSection.title1")}
           </motion.h1>
@@ -130,7 +138,7 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
               delay: 0.25,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-extrabold leading-[1.05] tracking-tight text-[var(--lg-text-secondary)] text-[clamp(56px,9vw,120px)] mb-6"
+            className="font-extrabold leading-[1.05] tracking-tight text-[var(--lg-text-secondary)] text-[clamp(40px,9vw,120px)] mb-6"
           >
             {t("frontendSection.title2")}
           </motion.h1>
@@ -157,7 +165,7 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
               : { opacity: 0, y: 20 }
           }
           transition={{ duration: 1, delay: 0.8 }}
-          className="mt-6 flex flex-wrap gap-4 relative z-40"
+          className="frontend-technologies mt-6 flex flex-wrap gap-4 relative z-40"
         >
           {["Next.js", "React.js", "TypeScript", "Tailwind CSS"].map(
             (tech) => (
@@ -174,16 +182,18 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
           )}
         </motion.div>
 
-        <div className="mt-8 flex flex-col [@media(min-width:540px)]:flex-row items-start md:items-center gap-4 relative z-40">
+        <div className="frontend-actions mt-8 flex flex-col [@media(min-width:540px)]:flex-row items-start md:items-center gap-4 relative z-40">
           {/* Show Card Button */}
           <motion.button
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.9 }}
+            initial={mobile ? false : { opacity: 0, y: 30 }}
+            animate={mobile || inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: mobile ? 0.16 : 0.8, delay: mobile ? 0 : 0.9 }}
             onClick={handleToggleCard}
+            aria-expanded={showCard}
+            aria-controls={lightCard ? "mobile-profile-card" : undefined}
             className="btn-glossy-outline relative z-20 pointer-events-auto"
           >
-            {showCard ? t("frontendSection.hideCard") : t("frontendSection.showCard")}
+            {showCard ? t("frontendSection.hideCard") : t(mobile ? "frontendSection.aboutBtn" : "frontendSection.showCard")}
           </motion.button>
 
           {/* About Button */}
@@ -191,8 +201,8 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
             initial={{ opacity: 0, x: 80 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.1, delay: 1.4 }}
-            onClick={() => setGoAbout(true)}
-            className="btn-glossy relative z-20 pointer-events-auto"
+            onClick={() => lightCard ? navigate("/about") : setGoAbout(true)}
+            className="desktop-about-action btn-glossy relative z-20 pointer-events-auto"
           >
             {t("frontendSection.aboutBtn")}
           </motion.button>
@@ -201,14 +211,43 @@ const FrontendDeveloperSection = memo(function FrontendDeveloperSection({
     </div>
 
       {/* 3D ID CARD */}
-      <AnimatePresence>
-        {showCard && mounted && (
+      <AnimatePresence initial={false}>
+        {showCard && lightCard && (
+          <motion.div
+            key="mobile-profile"
+            id="mobile-profile-card"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.4, 0, 0.2, 1] }}
+            className="mobile-profile-reveal"
+          >
+            <motion.article
+              initial={{ y: reducedMotion ? 0 : 14 }}
+              animate={{ y: 0 }}
+              exit={{ y: reducedMotion ? 0 : 8 }}
+              transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.4, 0, 0.2, 1] }}
+              className="mobile-profile-card"
+              aria-label="Azizxon Sagdullayev"
+            >
+              <div className="mobile-profile-heading">HAN <span>FRONTEND DEVELOPER</span></div>
+              <img src="/assets/azizxon.webp" alt="Azizxon Sagdullayev" width="176" height="176" />
+              <h2>Azizxon Sagdullayev</h2>
+              <p>{t("hero.badge")}</p>
+              <div className="mobile-profile-skills">React · TypeScript · Next.js</div>
+              <button type="button" className="btn-glossy" onClick={() => navigate("/about")}>
+                {t("frontendSection.aboutBtn")} <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+            </motion.article>
+          </motion.div>
+        )}
+        {showCard && mounted && !lightCard && (
           <motion.div
             initial={{ y: "-100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 z-30 pointer-events-none"
+            className="band-card-slot relative w-full h-[360px] mt-6 md:mt-0 md:h-auto md:absolute md:inset-0 z-30 pointer-events-none"
           >
             <Suspense fallback={null}>
               <BandCard />

@@ -26,11 +26,11 @@ export const PHONE_REGEX = /^(\+998\d{9}|998\d{9}|\d{9})$/;
 
 // ── ERROR MESSAGES ────────────────────────────────────────────────────────────
 export const VALIDATION_ERRORS = {
-  NAME: "Iltimos, ismingizni to'g'ri kiriting.",
-  EMAIL: "Iltimos, to'g'ri email manzil kiriting.",
-  TELEGRAM: "Iltimos, Telegram username ni to'g'ri kiriting.",
-  PHONE: "Iltimos, telefon raqamini to'g'ri kiriting.",
-  MESSAGE: "Iltimos, kamida 5 ta belgidan iborat xabar yozing.",
+  NAME: "contact.validation.name",
+  EMAIL: "contact.validation.email",
+  TELEGRAM: "contact.validation.telegramUsername",
+  PHONE: "contact.validation.phone",
+  MESSAGE: "contact.validation.message",
 } as const;
 
 export interface ContactFormData {

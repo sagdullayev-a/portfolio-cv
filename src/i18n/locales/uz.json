@@ -10,10 +10,10 @@
     "tagline_2": "Websites",
     "tagline_3": "That Feel",
     "tagline_4": "Alive.",
-    "description": "Ijodiy g'oyalarni interaktiv va yuqori sifatli veb-tajribalarga aylaantiraman.",
+    "description": "Ijodiy g'oyalarni interaktiv va yuqori sifatli veb-tajribalarga aylantiraman.",
     "cta": "HAN",
     "badge": "Frontend dasturchi • Talaba",
-    "heading": "Building Intelligent Digital Experiences.",
+    "heading": "Aqlli raqamli tajribalar yarataman.",
     "description_new": "Men sun'iy intellekt, frontend muhandisligi, 3D interaktivlik va zamonaviy interfeyslarni birlashtirgan premium veb-tajribalarni yarataman.",
     "explore": "Loyihalarni ko'rish",
     "contact": "Aloqa",
@@ -148,14 +148,14 @@
     "available": "✦ Ish uchun ochiqman",
     "title1": "Frontend",
     "title2": "Developer",
-    "description": "Zamonaviy veb-saytlarni qurishda toza, moslashuvchan va elegant interfeyslar yarataman. G'oyalarni jonli raqamli tajribalarga aylaantiraman.",
+    "description": "Zamonaviy veb-saytlarni qurishda toza, moslashuvchan va elegant interfeyslar yarataman. G'oyalarni jonli raqamli tajribalarga aylantiraman.",
     "showCard": "Kartani ko'rish",
     "hideCard": "Yashirish",
     "aboutBtn": "Men haqimda"
   },
   "showcase": {
-    "label": "Showcase",
-    "title": "Portfolio Showcase",
+    "label": "Portfolio",
+    "title": "Mening ishlarim",
     "tabs": {
       "projects": "Loyihalar",
       "certificates": "Sertifikatlar",
@@ -178,15 +178,18 @@
         "title": "Pearson BTEC Level 3 Foundation Diploma",
         "tech": "PDP University va Pearson BTEC"
       }
-    }
+    },
+    "repository": "{{project}} GitHub repozitoriysi",
+    "downloadCertificate": "{{certificate}} — yuklab olish",
+    "downloadError": "Sertifikatni yuklab bo'lmadi. Qayta urinib ko'ring."
   },
   "contact": {
-    "label": "Contact",
+    "label": "Aloqa",
     "title": "Birgalikda Yarataylik",
     "description": "G'oya, loyiha yoki hamkorlik rejangiz bormi? Xabar yuboring va birgalikda zamonaviy, chiroyli narsa yarataylik.",
     "sendTitle": "Xabar Yuborish",
     "sendDirect": "To'gridan-to'g'ri",
-    "sendDescription": "Xabaringiz to'g'ridan-to'g'ri Telegram'da ochiladi — spam yo'q, haqiqiy muloqot.",
+    "sendDescription": "Xabaringiz to'g'ridan-to'g'ri Telegram'imga keladi — spam yo'q, haqiqiy muloqot.",
     "namePlaceholder": "Ismingiz *",
     "emailPlaceholder": "Email (ixtiyoriy)",
     "telegramPlaceholder": "Telegram username (ixtiyoriy)",
@@ -199,7 +202,14 @@
     "rateLimit": "Juda tez-tez xabar yubormoqdasiz. Iltimos, biroz kuting.",
     "replyTime": "Odatda bir necha soat ichida javob beraman",
     "followMe": "Kuzating",
-    "copyright": "Copyright © {{year}} Barcha huquqlar himoyalangan | Yaratuvchi: Azizxon Sagdullayev"
+    "copyright": "Copyright © {{year}} Barcha huquqlar himoyalangan | Yaratuvchi: Azizxon Sagdullayev",
+    "validation": {
+      "name": "Iltimos, ismingizni to'g'ri kiriting (2–50 belgi).",
+      "email": "Iltimos, to'g'ri email manzil kiriting.",
+      "telegramUsername": "Telegram username 5–32 ta harf, raqam yoki pastki chiziqdan iborat bo'lishi kerak.",
+      "phone": "O'zbekiston telefon raqamini bo'sh joysiz kiriting.",
+      "message": "Iltimos, 5–1500 ta belgidan iborat xabar yozing."
+    }
   },
   "aboutPage": {
     "back": "Orqaga",
@@ -213,6 +223,14 @@
     "p5": "",
     "p6": "",
     "p7": "",
-    "p8": ""
+    "p8": "",
+    "chooseLanguage": "Tilni tanlang · HTML format",
+    "current": "Joriy",
+    "close": "Rezyume oynasini yopish",
+    "offlineDownload": "HTML faylni yuklab olish · internetsiz ham ochiladi"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "back": "Bosh sahifaga qaytish"
   }
 }

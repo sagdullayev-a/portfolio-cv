@@ -80,7 +80,7 @@ const ContactSection = memo(function ContactSection() {
 
   const showFieldError = (fieldName: keyof FormFields): string | undefined => {
     if ((touched[fieldName] || attemptedSubmit) && fieldErrors[fieldName]) {
-      return fieldErrors[fieldName];
+      return t(fieldErrors[fieldName]!);
     }
     return undefined;
   };
@@ -110,8 +110,6 @@ const ContactSection = memo(function ContactSection() {
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json().catch(() => ({}));
-
       if (res.ok) {
         setSubmitState("success");
         setForm({ name: "", email: "", telegramUsername: "", phone: "", message: "" });
@@ -121,9 +119,7 @@ const ContactSection = memo(function ContactSection() {
         return;
       }
 
-      if (res.status === 400 && data.error) {
-        setErrorMessage(data.error);
-      } else if (res.status === 429) {
+      if (res.status === 429) {
         setErrorMessage(t("contact.rateLimit"));
       } else {
         setErrorMessage(t("contact.sendError"));
@@ -145,7 +141,7 @@ const ContactSection = memo(function ContactSection() {
 
   return (
     <section
-      className="relative w-full overflow-hidden
+      className="contact-section relative w-full overflow-hidden
       px-4 sm:px-8 md:px-16 lg:px-24 py-16 md:py-24"
     >
       {/* background accents */}
@@ -250,6 +246,7 @@ const ContactSection = memo(function ContactSection() {
               {/* whatsapp */}
               <a
                 href="https://wa.me/998994746484"
+                aria-label="WhatsApp"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative glass-card !rounded-2xl w-12 h-12 sm:w-14 sm:h-14
@@ -282,7 +279,7 @@ const ContactSection = memo(function ContactSection() {
                 scale: 1.01,
               }}
               transition={{ duration: 0.4 }}
-              className="glass-panel-strong !rounded-[var(--lg-radius-lg)] overflow-hidden group"
+              className="contact-form-card glass-panel-strong !rounded-[var(--lg-radius-lg)] overflow-hidden group"
             >
               {/* glow follower */}
               <div
@@ -339,6 +336,9 @@ const ContactSection = memo(function ContactSection() {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         placeholder={t("contact.namePlaceholder")}
+                        aria-label={t("contact.namePlaceholder")}
+                        aria-invalid={Boolean(showFieldError("name"))}
+                        aria-describedby={showFieldError("name") ? "contact-name-error" : undefined}
                         className={`w-full h-14 px-6 rounded-[16px]
                           bg-white/5 backdrop-blur-xl
                           border ${
@@ -353,7 +353,7 @@ const ContactSection = memo(function ContactSection() {
                       />
                     </div>
                     {showFieldError("name") && (
-                      <p className="text-red-400 text-xs mt-1.5 px-2 font-medium">
+                      <p id="contact-name-error" role="alert" className="text-red-400 text-xs mt-1.5 px-2 font-medium">
                         {showFieldError("name")}
                       </p>
                     )}
@@ -371,6 +371,9 @@ const ContactSection = memo(function ContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           placeholder={t("contact.emailPlaceholder")}
+                          aria-label={t("contact.emailPlaceholder")}
+                          aria-invalid={Boolean(showFieldError("email"))}
+                          aria-describedby={showFieldError("email") ? "contact-email-error" : undefined}
                           className={`w-full h-12 px-4 text-xs sm:text-sm rounded-[14px]
                             bg-white/5 backdrop-blur-xl
                             border ${
@@ -385,7 +388,7 @@ const ContactSection = memo(function ContactSection() {
                         />
                       </div>
                       {showFieldError("email") && (
-                        <p className="text-red-400 text-[11px] mt-1 px-1 font-medium">
+                        <p id="contact-email-error" role="alert" className="text-red-400 text-[11px] mt-1 px-1 font-medium">
                           {showFieldError("email")}
                         </p>
                       )}
@@ -401,6 +404,9 @@ const ContactSection = memo(function ContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           placeholder={t("contact.telegramPlaceholder")}
+                          aria-label={t("contact.telegramPlaceholder")}
+                          aria-invalid={Boolean(showFieldError("telegramUsername"))}
+                          aria-describedby={showFieldError("telegramUsername") ? "contact-telegramUsername-error" : undefined}
                           className={`w-full h-12 px-4 text-xs sm:text-sm rounded-[14px]
                             bg-white/5 backdrop-blur-xl
                             border ${
@@ -415,7 +421,7 @@ const ContactSection = memo(function ContactSection() {
                         />
                       </div>
                       {showFieldError("telegramUsername") && (
-                        <p className="text-red-400 text-[11px] mt-1 px-1 font-medium">
+                        <p id="contact-telegramUsername-error" role="alert" className="text-red-400 text-[11px] mt-1 px-1 font-medium">
                           {showFieldError("telegramUsername")}
                         </p>
                       )}
@@ -431,6 +437,9 @@ const ContactSection = memo(function ContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           placeholder={t("contact.phonePlaceholder")}
+                          aria-label={t("contact.phonePlaceholder")}
+                          aria-invalid={Boolean(showFieldError("phone"))}
+                          aria-describedby={showFieldError("phone") ? "contact-phone-error" : undefined}
                           className={`w-full h-12 px-4 text-xs sm:text-sm rounded-[14px]
                             bg-white/5 backdrop-blur-xl
                             border ${
@@ -445,7 +454,7 @@ const ContactSection = memo(function ContactSection() {
                         />
                       </div>
                       {showFieldError("phone") && (
-                        <p className="text-red-400 text-[11px] mt-1 px-1 font-medium">
+                        <p id="contact-phone-error" role="alert" className="text-red-400 text-[11px] mt-1 px-1 font-medium">
                           {showFieldError("phone")}
                         </p>
                       )}
@@ -462,6 +471,9 @@ const ContactSection = memo(function ContactSection() {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         placeholder={t("contact.messagePlaceholder")}
+                        aria-label={t("contact.messagePlaceholder")}
+                        aria-invalid={Boolean(showFieldError("message"))}
+                        aria-describedby={showFieldError("message") ? "contact-message-error" : undefined}
                         className={`w-full p-5 rounded-[16px] resize-none
                           bg-white/5 backdrop-blur-xl
                           border ${
@@ -476,7 +488,7 @@ const ContactSection = memo(function ContactSection() {
                       />
                     </div>
                     {showFieldError("message") && (
-                      <p className="text-red-400 text-xs mt-1.5 px-2 font-medium">
+                      <p id="contact-message-error" role="alert" className="text-red-400 text-xs mt-1.5 px-2 font-medium">
                         {showFieldError("message")}
                       </p>
                     )}

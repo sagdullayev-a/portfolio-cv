@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { CHAT_API_URL } from "@/config/api";
+import Markdown from "react-markdown";
 
 interface ChatMessage {
   role: "bot" | "user";
@@ -121,7 +122,7 @@ const AiChatBlock = memo(function AiChatBlock() {
     <div className="max-w-6xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Chat Panel */}
-        <div className="lg:col-span-2 glass-panel-strong p-6 md:p-8">
+        <div className="chat-panel lg:col-span-2 glass-panel-strong p-6 md:p-8">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
@@ -144,7 +145,7 @@ const AiChatBlock = memo(function AiChatBlock() {
           {/* Messages */}
           <div
             ref={chatRef}
-            className="space-y-4 max-h-[340px] overflow-y-auto pr-2 mb-6"
+            className="chat-messages space-y-4 max-h-[340px] overflow-y-auto pr-2 mb-6"
             style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(2,132,199,0.25) transparent" }}
           >
             <AnimatePresence>
@@ -168,7 +169,7 @@ const AiChatBlock = memo(function AiChatBlock() {
                         : undefined
                     }
                   >
-                    {msg.text}
+                    {msg.role === "bot" ? <Markdown>{msg.text}</Markdown> : msg.text}
                   </div>
                 </motion.div>
               ))}
@@ -226,7 +227,8 @@ const AiChatBlock = memo(function AiChatBlock() {
               maxLength={500}
               disabled={typing || isSending}
               placeholder={t("chat.inputPlaceholder")}
-              className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-full
+              aria-label={t("chat.inputPlaceholder")}
+              className="min-w-0 flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-full
                 bg-white/5 border border-[var(--lg-glass-border-subtle)]
                 text-[var(--lg-text-primary)] placeholder:text-[var(--lg-text-tertiary)]
                 outline-none transition-all duration-300
@@ -236,7 +238,7 @@ const AiChatBlock = memo(function AiChatBlock() {
             <button
               type="submit"
               disabled={!inputQuery.trim() || typing || isSending}
-              className="px-5 py-2.5 text-xs font-semibold rounded-full btn-glossy
+              className="shrink-0 !px-4 sm:!px-7 py-2.5 text-xs font-semibold rounded-full btn-glossy
                 disabled:opacity-50 disabled:cursor-not-allowed disabled:!transform-none
                 flex items-center gap-1.5 transition-all"
             >
@@ -249,7 +251,7 @@ const AiChatBlock = memo(function AiChatBlock() {
         </div>
 
         {/* Side Panel */}
-        <div className="space-y-4">
+        <div className="chat-details space-y-4">
           {/* Status Cards */}
           {statusItems.map((item, i) => (
             <motion.div

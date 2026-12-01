@@ -154,6 +154,9 @@
     "aboutBtn": "About Me"
   },
   "showcase": {
+    "repository": "{{project}} GitHub repository",
+    "downloadCertificate": "Download {{certificate}}",
+    "downloadError": "The certificate could not be downloaded. Please try again.",
     "label": "Showcase",
     "title": "Portfolio Showcase",
     "tabs": {
@@ -181,6 +184,13 @@
     }
   },
   "contact": {
+    "validation": {
+      "name": "Please enter a valid name (2–50 characters).",
+      "email": "Please enter a valid email address.",
+      "telegramUsername": "Please enter a valid Telegram username (5–32 letters, digits or underscores).",
+      "phone": "Please enter a valid Uzbekistan phone number without spaces.",
+      "message": "Please enter a message between 5 and 1500 characters."
+    },
     "label": "Contact",
     "title": "Let's Build Together",
     "description": "Have an idea, project, or collaboration in mind? Send me a message and let's create something clean, modern, and impactful together.",
@@ -202,6 +212,10 @@
     "copyright": "Copyright © {{year}} All Rights Reserved | Created by Azizxon Sagdullayev"
   },
   "aboutPage": {
+    "chooseLanguage": "Choose language · HTML format",
+    "current": "Current",
+    "close": "Close resume dialog",
+    "offlineDownload": "Instant HTML download · works offline",
     "back": "Back",
     "heading": "About Myself",
     "downloadBtn": "Download Resume",
@@ -214,5 +228,9 @@
     "p6": "",
     "p7": "",
     "p8": ""
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
   }
 }

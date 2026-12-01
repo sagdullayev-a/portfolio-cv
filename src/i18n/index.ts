@@ -16,6 +16,8 @@ i18n
       ru: { translation: ru },
     },
     fallbackLng: "uz",
+    supportedLngs: ["uz", "en", "ru"],
+    load: "languageOnly",
     detection: {
       order: ["localStorage", "navigator"],
       caches: ["localStorage"],
@@ -25,5 +27,12 @@ i18n
       escapeValue: false,
     },
   });
+
+const syncDocumentLanguage = () => {
+  document.documentElement.lang = i18n.resolvedLanguage || "uz";
+};
+i18n.on("languageChanged", syncDocumentLanguage);
+i18n.on("initialized", syncDocumentLanguage);
+syncDocumentLanguage();
 
 export default i18n;

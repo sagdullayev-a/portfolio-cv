@@ -5,27 +5,22 @@ import { useTranslation } from "react-i18next";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
+import ResponsiveHome from "@/components/ResponsiveHome";
+import useMobileLayout from "@/hooks/useMobileLayout";
+import useElementActivity from "@/hooks/useElementActivity";
+import HeroArtwork from "@/components/HeroArtwork";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import FrontendDeveloperSection from "@/components/FrontendDeveloperSection";
-import AiChatBlock from "@/components/AiChatBlock";
 import Showcase from "./components/Showcase";
 import ContactSection from "@/components/ContactSection";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
-import About from "./pages/About";
-import VantaBackground from "@/components/VantaBackground";
-import ShaderBackground from "@/components/ShaderBackground";
+const About = lazy(() => import("./pages/About"));
+const VantaBackground = lazy(() => import("@/components/VantaBackground"));
 
 import { PerformanceProvider, usePerformanceTier } from "@/context/PerformanceContext";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollToPlugin);
-
-// VAQTINCHALIK: fon taqqoslash uchun. 'vanta' yoki 'shader' qilib qiymatini almashtirib solishtiring.
-// 'vanta'  → Vanta.js CLOUDS (yangi 3D bulutlar effekti)
-// 'shader' → ShaderBackground (eski custom WebGL shader)
-const ACTIVE_BACKGROUND: 'shader' | 'vanta' = 'vanta';
-
-
 
 const logos = ["HAN", "FRONTEND", "DEVELOPER", "CREATIVE"];
 
@@ -39,29 +34,67 @@ const navKeys = [
   { id: "contact", key: "contact" },
 ] as const;
 
+function SocialLinks() {
+  return (
+    <>
+                    {[
+                      { icon: Github, label: "GitHub", url: "https://github.com/sagdullayev-a" },
+                      { icon: Linkedin, label: "LinkedIn", url: "https://linkedin.com/in/azizxon-sagdullayev" },
+                      { icon: Instagram, label: "Instagram", url: "https://instagram.com/sagdulayev_a" },
+                      { icon: Mail, label: "Email", url: "https://mail.google.com/mail/?view=cm&fs=1&to=azizhon.sagdullayev@gmail.com" },
+                    ].map((soc, idx) => {
+                      const Icon = soc.icon;
+                      return (
+                        <a
+                          key={idx}
+                          href={soc.url}
+                          aria-label={soc.label}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-10 h-10 rounded-full border border-white/60 hover:border-white bg-white/50 hover:bg-white/80 flex items-center justify-center text-[var(--lg-text-secondary)] hover:text-[var(--lg-accent-start)] shadow-sm transition-all duration-300 hover:scale-110 cursor-pointer z-20"
+                        >
+                          <Icon size={16} />
+                        </a>
+                      );
+                    })}
+    </>
+  );
+}
+
 function AppContent() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [showWelcome, setShowWelcome] = useState(true);
+  useEffect(() => {
+    const knownPage = location.pathname === "/" || /^\/about\/?$/.test(location.pathname);
+    const url = `https://www.sagdullayev.uz${location.pathname}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", knownPage ? "index, follow" : "noindex, follow");
+  }, [location.pathname]);
+
+  const mobileLayout = useMobileLayout();
+  const tier = usePerformanceTier();
+  const [showWelcome, setShowWelcome] = useState(() => !window.matchMedia("(max-width: 767px)").matches);
   const [time, setTime] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [navbarVisible, setNavbarVisible] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [webglSupported, setWebglSupported] = useState(true);
   const [isBandCardOpen, setIsBandCardOpen] = useState(false);
 
-  const tier = usePerformanceTier();
+  useEffect(() => {
+    if (!mobileLayout) setMobileMenu(false);
+  }, [mobileLayout]);
+
   useSmoothScroll();
 
   // Scroll and Mouse coordinates for Layer Parallax
   const heroRef = useRef<HTMLDivElement>(null);
+  const heroActive = useElementActivity(heroRef, !mobileLayout && location.pathname === "/");
   const { scrollY } = useScroll();
 
   const heroScrollProgress = useTransform(scrollY, (y) => {
@@ -112,6 +145,7 @@ function AppContent() {
   const rightSidebarY = useTransform(smoothProgress, [0, 0.2], ["-50%", "calc(-50% - 30px)"]);
 
   useEffect(() => {
+    if (mobileLayout || tier === "low") return;
     let animFrameId: number | null = null;
     const handleMouseMove = (e: MouseEvent) => {
       if (animFrameId !== null) return;
@@ -127,18 +161,7 @@ function AppContent() {
       window.removeEventListener("mousemove", handleMouseMove);
       if (animFrameId !== null) cancelAnimationFrame(animFrameId);
     };
-  }, []);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 640;
-      setIsMobile(mobile);
-      if (mobile) setIframeLoaded(true);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  }, [mobileLayout, tier, mouseX, mouseY]);
 
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
@@ -146,21 +169,6 @@ function AppContent() {
 
   // Active language from i18n (normalise to uppercase 2-letter code)
   const activeLang = (i18n.language?.slice(0, 2).toUpperCase() ?? "UZ") as Lang;
-
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-      const supported = !!gl;
-      setWebglSupported(supported);
-      if (!supported) {
-        setIframeLoaded(true);
-      }
-    } catch (e) {
-      setWebglSupported(false);
-      setIframeLoaded(true);
-    }
-  }, []);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -172,13 +180,13 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (showWelcome || mobileMenu) {
+    if ((showWelcome && !mobileLayout) || mobileMenu) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
     }
     return () => { document.body.style.overflow = "auto"; };
-  }, [showWelcome, mobileMenu]);
+  }, [showWelcome, mobileMenu, mobileLayout]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -257,6 +265,13 @@ function AppContent() {
       navigate("/");
     } else {
       const element = document.getElementById(id);
+      if (mobileLayout) {
+        const top = id === "Home" ? 0 : element ? element.getBoundingClientRect().top + window.scrollY - 76 : null;
+        if (top !== null) window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        setActiveNav(id);
+        setMobileMenu(false);
+        return;
+      }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const lenis = (window as any).__LENIS__;
       if (id === "Home") {
@@ -269,7 +284,7 @@ function AppContent() {
         if (lenis) {
           lenis.scrollTo(element, { offset: 0, duration: 1.2 });
         } else {
-          gsap.to(window, { duration: 1.2, scrollTo: { y: element, offsetY: 0 }, ease: "power2.out" });
+          gsap.to(window, { duration: mobileLayout ? 0.5 : 1.2, scrollTo: { y: element, offsetY: mobileLayout ? 76 : 0 }, ease: "power2.out" });
         }
       }
       setActiveNav(id);
@@ -279,6 +294,10 @@ function AppContent() {
 
   // GSAP logo click — spring pulse + premium scroll to top
   const handleLogoClick = () => {
+    if (mobileLayout) {
+      scrollTo("Home");
+      return;
+    }
     if (logoRef.current) {
       gsap.fromTo(
         logoRef.current,
@@ -311,7 +330,8 @@ function AppContent() {
     if (location.pathname === "/" && pendingScroll) {
       const timer = setTimeout(() => {
         if (pendingScroll === "Home") {
-          gsap.to(window, { duration: 1.1, scrollTo: { y: 0 }, ease: "power3.inOut" });
+          if (mobileLayout) window.scrollTo({ top: 0, behavior: "instant" });
+          else gsap.to(window, { duration: 1.1, scrollTo: { y: 0 }, ease: "power3.inOut" });
         } else {
           const element = document.getElementById(pendingScroll);
           if (element) {
@@ -320,10 +340,10 @@ function AppContent() {
         }
         setActiveNav(pendingScroll);
         setPendingScroll(null);
-      }, 150); // slight delay to allow rendering
+      }, mobileLayout ? 0 : 150);
       return () => clearTimeout(timer);
     }
-  }, [location.pathname, pendingScroll]);
+  }, [location.pathname, pendingScroll, mobileLayout]);
 
   // Set active nav to "about" when on '/about' page
   useEffect(() => {
@@ -343,16 +363,17 @@ function AppContent() {
   return (
     <div className="min-h-screen overflow-x-hidden relative">
       {/* Dynamic Background Toggle: Only the selected background is mounted to prevent GPU overhead */}
-      {ACTIVE_BACKGROUND === "shader" && <ShaderBackground isPaused={isBandCardOpen} />}
-      {ACTIVE_BACKGROUND === "vanta" && <VantaBackground isPaused={isBandCardOpen} />}
+      {mobileLayout || tier === "low" ? <div className="mobile-sky" aria-hidden="true" /> : <Suspense fallback={<div className="mobile-sky" aria-hidden="true" />}>
+        <VantaBackground isPaused={isBandCardOpen} />
+      </Suspense>}
 
       <AnimatePresence>
-        {showWelcome && location.pathname === "/" && <WelcomeScreen />}
+        {showWelcome && !mobileLayout && location.pathname === "/" && <WelcomeScreen />}
       </AnimatePresence>
 
       {/* ═══ NAVBAR ═══ */}
       <div
-        className="fixed top-4 left-1/2 z-50 transition-transform duration-[350ms]"
+        className="site-header fixed top-4 left-1/2 z-50 transition-transform duration-[350ms]"
         style={{
           transform: `translateX(-50%) translateY(${navbarVisible ? "0" : "-150%"})`,
           transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -378,7 +399,7 @@ function AppContent() {
             className="flex items-center gap-2 pr-3 border-r border-slate-300/40 cursor-pointer select-none"
             style={{ transformOrigin: "center" }}
           >
-            <img src="/assets/logo.jpg" alt="Logo" className="w-7 h-7 rounded-full object-cover ring-2 ring-[var(--lg-accent-start)]/30" />
+            <img src="/assets/logo.webp" alt="Logo" width="28" height="28" className="w-7 h-7 rounded-full object-cover ring-2 ring-[var(--lg-accent-start)]/30" />
             <span className="text-[10px] md:text-xs tracking-[0.2em] text-[var(--lg-text-primary)] uppercase font-bold whitespace-nowrap">
               HAN
             </span>
@@ -446,6 +467,8 @@ function AppContent() {
             onClick={() => setMobileMenu(!mobileMenu)}
             className="w-9 h-9 rounded-full border border-white/60 hover:border-white bg-white/60 flex md:hidden items-center justify-center text-[var(--lg-text-primary)] hover:bg-white/80 transition-all duration-200 ml-1.5 cursor-pointer"
             aria-label="Toggle Menu"
+            aria-expanded={mobileMenu}
+            aria-controls="mobile-navigation"
           >
             {mobileMenu ? <X size={16} /> : <Menu size={16} />}
           </button>
@@ -456,11 +479,12 @@ function AppContent() {
       <AnimatePresence>
         {mobileMenu && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 md:hidden"
+            className="mobile-menu fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 md:hidden"
             onClick={(e) => { if (e.target === e.currentTarget) setMobileMenu(false); }}
             style={{
               background: "rgba(240, 246, 252, 0.96)",
@@ -514,15 +538,16 @@ function AppContent() {
         )}
       </AnimatePresence>
 
+      <Suspense fallback={<div className="relative z-10 min-h-screen" aria-busy="true" />}>
       <Routes>
         <Route
           path="/"
           element={
-            <div className="relative z-10">
+            <ResponsiveHome>
               {/* ═══ HERO (Viewport 1 Scroll Track) ═══ */}
-              <section id="Home" ref={heroRef} className="relative w-full h-[110vh] z-10 pointer-events-none">
+              <section id="Home" ref={heroRef} className="hero-track relative w-full h-[110vh] z-10 pointer-events-none">
                 {/* Sticky Container */}
-                <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-auto">
+                <div className="hero-stage sticky top-0 w-full h-screen overflow-hidden pointer-events-auto">
                   {/* Sparkles / Star Dots */}
                   <div className="absolute inset-0 pointer-events-none z-0">
                     <div className="absolute top-[15%] left-[12%] w-[2px] h-[2px] bg-sky-200 rounded-full opacity-60 animate-pulse" />
@@ -534,79 +559,21 @@ function AppContent() {
 
 
 
-                  {/* Layer 3: Spline Scene / Static Fallback on Low Tier */}
+                  {/* Shared Spline hero for desktop and mobile. */}
                   <motion.div
                     style={{ scale: splineScale, opacity: splineOpacity, visibility: splineVisibility, pointerEvents: splinePointerEvents, x: splineX, y: splineY, translateY: splineYScroll, filter: splineBlur }}
-                    className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
+                    className="hero-scene absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
                   >
-                    {tier === "low" || isMobile ? (
-                      <picture className="w-full h-full flex items-center justify-center p-4">
-                        <source srcset="/assets/website.webp" type="image/webp" />
-                        <img
-                          src="/assets/website.png"
-                          alt="Hero 3D Scene Preview"
-                          className="max-w-full max-h-full object-contain filter drop-shadow-2xl"
-                          onLoad={() => setIframeLoaded(true)}
-                        />
-                      </picture>
-                    ) : (
-                      <iframe
-                        src="https://my.spline.design/interactiveaiwebsite-Khl7eAw5ScnSq53JnqIW0APA/"
-                        frameBorder="0"
-                        width="100%"
-                        height="100%"
-                        title="Interactive 3D Hero Scene"
-                        className="w-full h-full border-none bg-transparent"
-                        allow="autoplay; fullscreen"
-                        onLoad={() => setIframeLoaded(true)}
-                      ></iframe>
-                    )}
+                      <HeroArtwork live={tier !== "low" && heroActive} />
                   </motion.div>
-
-                  {/* Premium Loading Shimmer Loader */}
-                  <AnimatePresence>
-                    {!iframeLoaded && (
-                      <motion.div
-                        initial={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.8, ease: "easeInOut" }}
-                        className="absolute inset-0 z-15 flex items-center justify-center bg-gradient-to-b from-[#68B8D7] via-[#8ECBE0] to-[#ADC1DE] pointer-events-none"
-                      >
-                        <div className="flex flex-col items-center gap-3">
-                          <div className="w-10 h-10 rounded-full border-2 border-[var(--lg-accent-start)]/30 border-t-[var(--lg-accent-start)] animate-spin" />
-                          <div className="text-[var(--lg-text-secondary)] font-mono text-[10px] uppercase tracking-[0.25em] animate-pulse">
-                            Loading 3D Scene...
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
 
                   {/* Layer 4: Sidebars & Rotate Scroll */}
                   {/* Left Sidebar: Social Links */}
                   <motion.div
                     style={{ opacity: heroElementsOpacity, translateY: leftSidebarY, x: textX }}
-                    className="absolute left-6 md:left-12 lg:left-20 top-1/2 z-20 pointer-events-auto hidden md:flex flex-col items-center gap-5"
+                    className="hero-socials absolute left-6 md:left-12 lg:left-20 top-1/2 z-20 pointer-events-auto hidden md:flex flex-col items-center gap-5"
                   >
-                    {[
-                      { icon: Github, url: "https://github.com/sagdullayev-a" },
-                      { icon: Linkedin, url: "https://linkedin.com/in/azizxon-sagdullayev" },
-                      { icon: Instagram, url: "https://instagram.com/sagdulayev_a" },
-                      { icon: Mail, url: "https://mail.google.com/mail/?view=cm&fs=1&to=azizhon.sagdullayev@gmail.com" },
-                    ].map((soc, idx) => {
-                      const Icon = soc.icon;
-                      return (
-                        <a
-                          key={idx}
-                          href={soc.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-10 h-10 rounded-full border border-white/60 hover:border-white bg-white/50 hover:bg-white/80 flex items-center justify-center text-[var(--lg-text-secondary)] hover:text-[var(--lg-accent-start)] shadow-sm transition-all duration-300 hover:scale-110 cursor-pointer z-20"
-                        >
-                          <Icon size={16} />
-                        </a>
-                      );
-                    })}
+                    <SocialLinks />
                   </motion.div>
 
                   {/* Right Sidebar: Rotate SCROLL Label */}
@@ -623,7 +590,7 @@ function AppContent() {
                   {/* Scroll Indicator */}
                   <motion.div
                     style={{ opacity: heroElementsOpacity, translateX: "-50%", y: heroElementsY }}
-                    className="absolute bottom-8 left-1/2 flex flex-col items-center gap-1 cursor-pointer pointer-events-auto z-20"
+                    className="hero-scroll absolute bottom-8 left-1/2 flex flex-col items-center gap-1 cursor-pointer pointer-events-auto z-20"
                     onClick={() => {
                       const target = document.getElementById("Intro");
                       if (target) {
@@ -671,6 +638,8 @@ function AppContent() {
                       transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                       className="font-sans font-extrabold leading-[1.1] tracking-tight text-[clamp(2.25rem,5vw,3.75rem)] text-[var(--lg-text-primary)]"
                     >
+                      <span className="mobile-intro-title block md:hidden">Azizxon<br /><span>Sagdullayev</span></span>
+                      <span className="hidden md:inline">
                       {firstPart}
                       {secondPart && (
                         <span
@@ -685,6 +654,7 @@ function AppContent() {
                           {secondPart}
                         </span>
                       )}
+                      </span>
                     </motion.h2>
 
                     {/* Description */}
@@ -704,15 +674,10 @@ function AppContent() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+                      className="intro-actions mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
                     >
                       <button
-                        onClick={() => {
-                          const target = document.getElementById("showcase");
-                          if (target) {
-                            gsap.to(window, { duration: 1, scrollTo: { y: target, offsetY: 70 }, ease: "power2.out" });
-                          }
-                        }}
+                        onClick={() => scrollTo("showcase")}
                         className="group relative w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 cursor-pointer font-semibold uppercase tracking-wider text-xs rounded-full bg-gradient-to-r from-[var(--lg-accent-start)] to-[var(--lg-accent-end)] text-white shadow-lg shadow-sky-500/20 transition-all duration-300 hover:scale-105 hover:shadow-sky-500/40"
                       >
                         <span className="relative z-10 flex items-center gap-2">
@@ -721,12 +686,7 @@ function AppContent() {
                         </span>
                       </button>
                       <button
-                        onClick={() => {
-                          const target = document.getElementById("contact");
-                          if (target) {
-                            gsap.to(window, { duration: 1, scrollTo: { y: target, offsetY: 70 }, ease: "power2.out" });
-                          }
-                        }}
+                        onClick={() => scrollTo("contact")}
                         className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 cursor-pointer font-semibold uppercase tracking-wider text-xs rounded-full border border-[var(--lg-glass-border)] bg-[var(--lg-glass-bg)] hover:bg-[var(--lg-glass-bg-strong)] text-[var(--lg-text-primary)] transition-all duration-300 hover:scale-105"
                       >
                         <span className="flex items-center gap-2">
@@ -735,6 +695,7 @@ function AppContent() {
                         </span>
                       </button>
                     </motion.div>
+                    <div className="mobile-contact-links flex md:hidden" aria-label="Social links"><SocialLinks /></div>
                   </div>
 
                   {/* Right Column - Stat Cards (span 5) */}
@@ -744,7 +705,7 @@ function AppContent() {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="glass-panel-strong w-full p-8 md:p-10 flex flex-col gap-8 relative overflow-hidden"
+                      className="intro-stat glass-panel-strong w-full p-8 md:p-10 flex flex-col gap-8 relative overflow-hidden"
                     >
                       {/* Subtle glow orb behind stats */}
                       <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[var(--lg-accent-start)]/10 filter blur-xl pointer-events-none" />
@@ -776,7 +737,7 @@ function AppContent() {
               </section>
 
               {/* Marquee Ticker */}
-              <div className="glass-panel-strong py-4 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-6 relative z-10 border border-[var(--lg-glass-border)] shadow-md">
+              <div id="ticker" className="marquee-strip glass-panel-strong py-4 overflow-hidden mx-4 md:mx-8 mt-4 md:mt-6 relative z-10 border border-[var(--lg-glass-border)] shadow-md">
                 <div className="flex w-max" style={{ animation: "marquee 35s linear infinite" }}>
                   <div className="flex items-center gap-10 md:gap-14 whitespace-nowrap pr-10 md:pr-14">
                     {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((logo, i) => (
@@ -797,11 +758,6 @@ function AppContent() {
                 </div>
               </div>
 
-              {/* AI Chat Block */}
-              <section className="relative z-10 px-4 md:px-8 py-12 md:py-16">
-                <AiChatBlock />
-              </section>
-
               {/* Sections */}
               <section id="about" className="relative z-10">
                 <FrontendDeveloperSection onBandCardToggle={setIsBandCardOpen} />
@@ -812,20 +768,21 @@ function AppContent() {
               <section id="contact" className="relative z-10">
                 <ContactSection />
               </section>
-            </div>
+            </ResponsiveHome>
           }
         />
         <Route path="/about" element={<About />} />
         <Route path="*" element={
           <div className="relative z-10 flex flex-col items-center justify-center min-h-screen gap-6 text-center px-4">
             <div className="text-[clamp(80px,15vw,160px)] font-black leading-none" style={{ background: "linear-gradient(135deg, var(--lg-accent-start), var(--lg-accent-end))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>404</div>
-            <p className="text-[var(--lg-text-secondary)] text-lg font-medium">Sahifa topilmadi</p>
+            <p className="text-[var(--lg-text-secondary)] text-lg font-medium">{t("notFound.title")}</p>
             <button onClick={() => { window.location.href = "/"; }} className="btn-glossy !px-8 !py-3">
-              Bosh sahifaga qaytish
+              {t("notFound.back")}
             </button>
           </div>
         } />
       </Routes>
+      </Suspense>
     </div>
   );
 }

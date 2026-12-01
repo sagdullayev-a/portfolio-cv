@@ -846,22 +846,22 @@ export default function About() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-[var(--lg-text-primary)] px-4 sm:px-6 py-10">
+    <div className="about-page relative min-h-screen overflow-x-hidden text-[var(--lg-text-primary)] px-4 sm:px-6 py-10">
       {/* BACK BUTTON */}
       <motion.button
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
         onClick={() => { window.scrollTo(0, 0); navigate("/"); }}
-        className="fixed top-5 left-5 z-50 btn-glossy-outline !rounded-full w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 flex items-center justify-center gap-2 shadow-lg"
-        aria-label="Back to home"
+        className="about-back fixed top-5 left-5 z-50 btn-glossy-outline !rounded-full w-11 h-11 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 flex items-center justify-center gap-2 shadow-lg"
+        aria-label={t("aboutPage.back")}
       >
-        <ArrowLeft size={18} />
+        <ArrowLeft size={18} aria-hidden="true" className="shrink-0" />
         <span className="hidden sm:inline">{t("aboutPage.back")}</span>
       </motion.button>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-20 flex flex-col items-center justify-center min-h-screen gap-8 pt-28 pb-12 px-4 sm:px-6 md:px-12">
+      <div className="about-layout relative z-20 flex flex-col items-center justify-center min-h-screen gap-8 pt-28 pb-12 px-4 sm:px-6 md:px-12">
 
         {/* IMAGE SECTION */}
         <motion.div
@@ -871,9 +871,12 @@ export default function About() {
           className="flex flex-col items-center"
         >
           <img
-            src="/assets/azizxon.jpg"
+            src="/assets/azizxon.webp"
+            decoding="async"
+            width="320"
+            height="320"
             alt="Azizxon Sagdullayev"
-            className="w-[200px] sm:w-[280px] md:w-[320px] rounded-2xl border border-[var(--lg-glass-border)] object-cover shadow-[0_20px_60px_rgba(31,38,135,0.06)] hover:border-[var(--lg-accent-start)]/30 transition-all duration-300"
+            className="about-portrait w-[200px] sm:w-[280px] md:w-[320px] rounded-2xl border border-[var(--lg-glass-border)] object-cover shadow-[0_20px_60px_rgba(31,38,135,0.06)] hover:border-[var(--lg-accent-start)]/30 transition-all duration-300"
           />
           <div
             className="mt-6 h-[1px] w-[90vw] sm:w-[400px] md:w-[500px]"
@@ -886,7 +889,7 @@ export default function About() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-4xl h-[500px] sm:h-[550px] md:h-[600px] glass-panel-strong overflow-hidden group"
+          className="about-bio relative w-full max-w-4xl h-[500px] sm:h-[550px] md:h-[600px] glass-panel-strong overflow-hidden group"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-transparent to-transparent pointer-events-none" />
 
@@ -899,7 +902,7 @@ export default function About() {
           </div>
 
           {/* SCROLLABLE CONTENT */}
-          <div className="relative z-10 h-[calc(100%-80px)] overflow-y-auto px-6 sm:px-10 md:px-12 py-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[var(--lg-accent-start)]/10 hover:scrollbar-thumb-[var(--lg-accent-start)]/20">
+          <div className="about-bio-content relative z-10 h-[calc(100%-80px)] overflow-y-auto px-6 sm:px-10 md:px-12 py-8 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[var(--lg-accent-start)]/10 hover:scrollbar-thumb-[var(--lg-accent-start)]/20">
             <div className="text-[var(--lg-text-secondary)] text-sm sm:text-base leading-8 tracking-wide space-y-6">
               {["p1","p2","p3","p4","p5","p6","p7","p8"].map((key) => {
                 const paragraphText = t(`aboutPage.${key}`);
@@ -967,15 +970,16 @@ export default function About() {
                     </div>
                     <div>
                       <h2 className="text-sm font-bold text-[var(--lg-text-primary)] tracking-wide">
-                        Download Resume
+                        {t("aboutPage.downloadBtn")}
                       </h2>
                       <p className="text-xs text-[var(--lg-text-tertiary)] mt-0.5">
-                        Choose language · HTML format
+                        {t("aboutPage.chooseLanguage")}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setShowLangModal(false)}
+                    aria-label={t("aboutPage.close")}
                     className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-black/5 text-[var(--lg-text-tertiary)] hover:text-[var(--lg-text-primary)]"
                   >
                     <X size={16} />
@@ -1033,7 +1037,7 @@ export default function About() {
                                   border: "1px solid rgba(99,102,241,0.25)",
                                 }}
                               >
-                                Current
+                                {t("aboutPage.current")}
                               </span>
                             )}
                           </div>
@@ -1056,7 +1060,7 @@ export default function About() {
                   className="px-5 pb-5 pt-1 text-center text-[11px]"
                   style={{ color: "var(--lg-text-tertiary)" }}
                 >
-                  Instant HTML download · works offline
+                  {t("aboutPage.offlineDownload")}
                 </div>
               </div>
             </motion.div>
