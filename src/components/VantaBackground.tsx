@@ -45,7 +45,7 @@ export default function VantaBackground({ isPaused = false }: VantaBackgroundPro
       gyroControls: false,
       minHeight: 200.0,
       minWidth: 200.0,
-      scale: 2.0,
+      scale: tier === "medium" ? 3.0 : 2.0,
       scaleMobile: 3.0,
       backgroundColor: 0xffffff,
       skyColor: 0x68b8d7,
@@ -104,7 +104,7 @@ export default function VantaBackground({ isPaused = false }: VantaBackgroundPro
           inset: 0,
           zIndex: -1,
           pointerEvents: "none",
-          background: "linear-gradient(180deg, #0B0E2A 0%, #0D1036 40%, #06081B 100%)",
+          background: "linear-gradient(180deg, var(--lg-bg-start) 0%, var(--lg-bg-mid) 50%, var(--lg-bg-end) 100%)",
         }}
         aria-hidden="true"
       />

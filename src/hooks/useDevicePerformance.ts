@@ -28,13 +28,8 @@ function detectDeviceTier(): PerformanceTier {
     points += 1;
   }
 
-  // 4. Mobile Screen Width (<768px)
-  const isMobile = window.innerWidth < 768;
-  if (isMobile) {
-    points += 1;
-  }
-
-  // 5. WebGL Renderer Detection (Identify low-end GPUs)
+  // Screen width controls layout, not rendering capability or the visual theme.
+  // 4. WebGL Renderer Detection (Identify low-end GPUs)
   try {
     const canvas = document.createElement("canvas");
     const gl = (canvas.getContext("webgl") || canvas.getContext("experimental-webgl")) as WebGLRenderingContext | null;
@@ -47,14 +42,15 @@ function detectDeviceTier(): PerformanceTier {
           points += 3;
         }
       }
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     } else {
       return "low";
     }
   } catch {
-    // If WebGL fails, fallback to low
+    return "low";
   }
 
-  if (isMobile || points >= 2) return "low";
+  if (points >= 3) return "low";
   if (points >= 1) return "medium";
   return "high";
 }

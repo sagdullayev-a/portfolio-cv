@@ -1,13 +1,13 @@
-import { useState, useRef, useCallback, memo } from "react";
+import { useState, useRef, useCallback, memo, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
-import TechGraph from "./TechGraph";
+const TechGraph = lazy(() => import("./TechGraph"));
 
 const projects = [
   {
     title: "Turnir.uz",
     tech: "React + Node.js + Prisma",
     thumbnail: "/assets/turnir-cover.webp",
-    github: "https://github.com/sagdullayev-a/turnir.uz",
+    github: undefined,
     liveUrl: "https://eturnir-uz.netlify.app/",
   },
   {
@@ -21,7 +21,7 @@ const projects = [
     title: "Sagdullayev.uz",
     tech: "Three.js + Rapier + GSAP",
     thumbnail: "/assets/sagdullayev-cover.webp",
-    github: "https://github.com/sagdullayev-a/portfolio",
+    github: "https://github.com/sagdullayev-a/portfolio-cv",
     liveUrl: "https://sagdullayev.uz",
   },
 ];
@@ -73,85 +73,98 @@ const Spinner = () => (
 );
 
 function ProjectCard({ item }: { item: typeof projects[0] }) {
+  const { t } = useTranslation();
   return (
-    <a
-      href={item.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group glass-card overflow-hidden
+    <div
+      className="project-card group glass-card overflow-hidden
       hover:!shadow-[0_12px_40px_rgba(2,132,199,0.2)] transition-all duration-500
       hover:-translate-y-2 cursor-pointer block text-left"
     >
-      <div className="relative h-48 overflow-hidden bg-white/10">
+      <a
+        href={item.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={item.title}
+        className="relative block h-48 overflow-hidden bg-white/10"
+      >
         <img
+          loading="lazy"
+          decoding="async"
           src={item.thumbnail}
           alt={item.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4">
+        <div className="project-image-title absolute bottom-4 left-4 right-4">
           <p className="text-white font-bold text-sm leading-snug line-clamp-2 drop-shadow-md">
             {item.title}
           </p>
         </div>
-      </div>
+      </a>
       <div className="p-5 flex items-center justify-between">
+        <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className="project-mobile-title md:hidden">{item.title}</a>
         <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--lg-text-secondary)] font-bold font-mono">
           {item.tech}
         </span>
-        <button
-          type="button"
-          aria-label="GitHub Repository"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            window.open(item.github, "_blank", "noopener,noreferrer");
-          }}
-          className="flex items-center justify-center w-8 h-8 rounded-full
+        {item.github && (
+          <a
+            href={item.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("showcase.repository", { project: item.title })}
+            className="flex items-center justify-center w-8 h-8 rounded-full
           bg-white/40 border border-white/60 text-[var(--lg-text-primary)]
           hover:bg-[var(--lg-accent-start)] hover:text-white hover:border-transparent
           transition-all duration-200 active:scale-95 z-10 shadow-sm"
-        >
-          <GithubIcon />
-        </button>
+          >
+            <GithubIcon />
+          </a>
+        )}
       </div>
-    </a>
+    </div>
   );
 }
 
 function CertCard({ item }: { item: typeof certificates[0] }) {
   const { t } = useTranslation();
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
 
   const handleDownload = async () => {
     setDownloading(true);
+    setDownloadError(false);
     try {
       const response = await fetch(item.thumbnail, { mode: "cors" });
+      if (!response.ok) throw new Error(`Certificate download failed: ${response.status}`);
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       const fileName = t(item.title).replace(/\s+/g, "_").toLowerCase();
-      const ext = item.thumbnail.endsWith(".png") ? "png" : "jpg";
+      const ext = item.thumbnail.split(".").pop() || "webp";
       link.download = `${fileName}.${ext}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      setTimeout(() => window.URL.revokeObjectURL(url), 10000);
     } catch (err) {
       console.error("Download failed:", err);
+      setDownloadError(true);
+    } finally {
+      setDownloading(false);
     }
-    setTimeout(() => setDownloading(false), 500);
   };
 
   return (
     <div
-      className="group glass-card overflow-hidden
+      className="certificate-card group glass-card overflow-hidden
       hover:!shadow-[0_12px_40px_rgba(2,132,199,0.2)] transition-all duration-500
       hover:-translate-y-2"
     >
       <div className="relative h-48 overflow-hidden bg-white/10">
         <img
+          loading="lazy"
+          decoding="async"
           src={item.thumbnail}
           alt={t(item.title)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -169,6 +182,9 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
         </span>
         <button
           onClick={handleDownload}
+          type="button"
+          disabled={downloading}
+          aria-label={t("showcase.downloadCertificate", { certificate: t(item.title) })}
           className="flex items-center justify-center w-8 h-8 rounded-full
           bg-white/40 border border-white/60 text-[var(--lg-text-primary)]
           hover:bg-[var(--lg-accent-start)] hover:text-white hover:border-transparent
@@ -177,6 +193,11 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
           {downloading ? <Spinner /> : <DownloadIcon />}
         </button>
       </div>
+      {downloadError && (
+        <p role="alert" className="px-5 pb-4 text-sm text-red-600">
+          {t("showcase.downloadError")}
+        </p>
+      )}
     </div>
   );
 }
@@ -195,6 +216,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
   const [active, setActive] = useState<TabId>("projects");
   const [animKey, setAnimKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
 
   const switchTab = useCallback(
     (id: TabId) => {
@@ -207,25 +229,22 @@ const ShowcaseSection = memo(function ShowcaseSection() {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(dx) < 50) return;
+    const dy = e.changedTouches[0].clientY - (touchStartY.current ?? e.changedTouches[0].clientY);
+    touchStartX.current = null;
+    touchStartY.current = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
     const order = tabIds;
     const idx = order.indexOf(active);
     if (dx < 0 && idx < order.length - 1) switchTab(order[idx + 1]);
     if (dx > 0 && idx > 0) switchTab(order[idx - 1]);
     touchStartX.current = null;
   };
-
-  const activePillLeft =
-    active === "projects"
-      ? "6px"
-      : active === "certificates"
-      ? "calc(33.333% + 2px)"
-      : "calc(66.666% - 2px)";
 
   return (
     <section className="relative w-full overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 py-16 md:py-24">
@@ -258,7 +277,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
         {/* Heading */}
         <div className="relative overflow-hidden mb-12">
           <h1
-            className="text-center font-black tracking-tight leading-none opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards]"
+            className="text-center font-black tracking-tight leading-tight opacity-0 animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards]"
             style={{ fontSize: "clamp(32px,6vw,80px)" }}
           >
             <span
@@ -277,13 +296,14 @@ const ShowcaseSection = memo(function ShowcaseSection() {
 
         {/* Tab Switcher */}
         <div
-          className="relative flex items-center p-1.5 rounded-full mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] glass-panel-strong"
+          className="showcase-tabs relative flex items-center p-1.5 rounded-full mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] glass-panel-strong"
         >
           <div
-            className="absolute top-1.5 bottom-1.5 rounded-full transition-[left] duration-300 ease-out"
+            className="absolute top-1.5 bottom-1.5 rounded-full transition-transform duration-[420ms] ease-in-out"
             style={{
-              width: "calc(33.333% - 4px)",
-              left: activePillLeft,
+              width: "calc((100% - 12px) / 3)",
+              left: "6px",
+              transform: `translateX(${tabIds.indexOf(active) * 100}%)`,
               background: "linear-gradient(135deg, var(--lg-accent-start), var(--lg-accent-end))",
               boxShadow: "0 4px 16px rgba(2,132,199,0.3)",
             }}
@@ -292,6 +312,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
             <button
               key={tabId}
               onClick={() => switchTab(tabId)}
+              aria-pressed={active === tabId}
               className="relative z-10 flex-1 h-11 sm:h-12 rounded-full text-[10px] sm:text-xs font-medium tracking-wide transition-colors duration-200 flex items-center justify-center"
             >
               <span
@@ -310,12 +331,12 @@ const ShowcaseSection = memo(function ShowcaseSection() {
         {/* Content area */}
         <div
           key={animKey}
-          className="w-full opacity-0 animate-[contentIn_0.5s_cubic-bezier(0.22,1,0.36,1)_forwards]"
+          className="showcase-content w-full opacity-0 animate-[contentIn_0.5s_cubic-bezier(0.22,1,0.36,1)_forwards]"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {active === "projects" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="project-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
               {projects.map((item, i) => (
                 <div
                   key={i}
@@ -331,7 +352,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
           )}
 
           {active === "certificates" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="certificate-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
               {certificates.map((item, i) => (
                 <div
                   key={i}
@@ -351,7 +372,7 @@ const ShowcaseSection = memo(function ShowcaseSection() {
               className="opacity-0"
               style={{ animation: "fadeSlideUp 0.5s ease forwards" }}
             >
-              <TechGraph />
+              <Suspense fallback={<div className="h-[420px] w-full" aria-busy="true" />}><TechGraph /></Suspense>
             </div>
           )}
         </div>

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import useElementActivity from "@/hooks/useElementActivity";
 import { useTranslation } from "react-i18next";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -69,6 +70,7 @@ export default function TechGraph() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const graphActive = useElementActivity(containerRef);
   const itemEls = useRef<(HTMLDivElement | null)[]>([]);
 
   // Mouse coords for repulsion field
@@ -198,14 +200,21 @@ export default function TechGraph() {
 
   // Main physics & animation rendering loop
   useEffect(() => {
-    let lastTime = performance.now();
+    if (!graphActive) return;
+    let lastTime = 0;
+    const frameInterval = 1000 / (tier === "low" ? 30 : 60);
 
     function render(timestamp: number) {
+      if (timestamp - lastTime < frameInterval) {
+        rafId.current = requestAnimationFrame(render);
+        return;
+      }
       const els = itemEls.current;
       const actCat = activeCategoryRef.current;
       const selTech = selectedTechRef.current;
       const hovKey = hoveredKeyRef.current;
       const currentMode = modeRef.current;
+      let needsFrame = currentMode !== "grid";
       const { size, radius } = dimsRef.current;
       const mouse = mouseRef.current;
 
@@ -359,6 +368,8 @@ export default function TechGraph() {
           }
         }
 
+        if (Math.abs(state.x - targetX) > 0.05 || Math.abs(state.y - targetY) > 0.05 || state.isDragging) needsFrame = true;
+
         // Write directly to GPU-accelerated translate3d style transform properties
         el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0px) scale(${targetScale})`;
         el.style.opacity = `${targetOpacity}`;
@@ -367,31 +378,19 @@ export default function TechGraph() {
       });
 
       lastTime = timestamp;
-      if (isVisible) {
+      if (needsFrame) {
         rafId.current = requestAnimationFrame(render);
       } else {
-        rafId.current = null;
+        rafId.current = undefined;
       }
-    }
-
-    let isVisible = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-      if (isVisible && !rafId.current) {
-        rafId.current = requestAnimationFrame(render);
-      }
-    }, { threshold: 0.05 });
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
     }
 
     rafId.current = requestAnimationFrame(render);
     return () => {
-      observer.disconnect();
       if (rafId.current) cancelAnimationFrame(rafId.current);
+      rafId.current = undefined;
     };
-  }, []);
+  }, [graphActive, tier, activeCategory, selectedTech, hoveredKey, mode, dimensions]);
 
   // Background drag to rotate 3D sphere
   const onMouseDownBg = (e: React.MouseEvent) => {
@@ -546,7 +545,7 @@ export default function TechGraph() {
   };
 
   return (
-    <div className="space-y-8 select-none">
+    <div className="tech-graph space-y-8 select-none">
       {/* Dynamic Header Badge Decoration */}
       <div className="flex items-center justify-center gap-4 mb-2">
         <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--lg-text-tertiary)]/20" />

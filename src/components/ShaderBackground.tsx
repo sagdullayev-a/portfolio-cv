@@ -7,6 +7,7 @@ import { useScroll } from "framer-motion";
 const ShaderBackgroundInner = () => {
   const meshRef = useRef<THREE.Mesh>(null);
   const { size, gl } = useThree();
+  const { scrollYProgress } = useScroll();
   const targetMouseRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -33,6 +34,7 @@ const ShaderBackgroundInner = () => {
 
   // Update uniforms in animation frame
   useFrame((state) => {
+    if (gl.getContext().isContextLost()) return;
     const clock = state.clock;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -102,8 +104,6 @@ const ShaderBackgroundInner = () => {
       gl_FragColor = vec4(finalColor, 1.0);
     }
   `;
-
-  if (contextLost) return null;
 
   return (
     <mesh ref={meshRef}>

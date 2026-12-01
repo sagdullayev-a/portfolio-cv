@@ -1,7 +1,9 @@
 "use client";
 
 import { Vector3, CatmullRomCurve3, RepeatWrapping, CanvasTexture } from "three";
-import { Suspense, useEffect, useRef, useState, useMemo } from "react";
+import { Suspense, useEffect, useRef, useState, useMemo, useCallback } from "react";
+import useElementActivity from "@/hooks/useElementActivity";
+import { usePerformanceTier } from "@/context/PerformanceContext";
 
 import {
   Canvas,
@@ -40,6 +42,12 @@ const GLTF_PATH = "/assets/cards.glb";
 useGLTF.preload(GLTF_PATH);
 
 export default function BandCard() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const active = useElementActivity(containerRef);
+  const tier = usePerformanceTier();
+  const [idle, setIdle] = useState(false);
+  const settle = useCallback(() => setIdle(true), []);
+  const wake = useCallback(() => setIdle(false), []);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -61,17 +69,20 @@ export default function BandCard() {
 
   return (
     <div
+      ref={containerRef}
+      data-rendering={active ? idle ? "resting" : "running" : "paused"}
       className="absolute inset-0 w-full h-full"
       style={{ pointerEvents: "none" }}
     >
       <Suspense fallback={null}>
         <Canvas
+          frameloop={active ? idle ? "demand" : "always" : "never"}
           className="band-card-canvas"
           gl={{
             alpha: true,
             antialias: true,
           }}
-          dpr={[1, 2]}
+          dpr={tier === "high" ? [1, 2] : 1}
           camera={{
             position: isMobile
               ? [0, 0, 15]
@@ -89,11 +100,12 @@ export default function BandCard() {
           <ambientLight intensity={1.5} />
 
           <Physics
+            paused={!active || idle}
             interpolate
             gravity={[0, -25, 0]}
             timeStep={1 / 60}
           >
-            <Band isMobile={isMobile} />
+            <Band isMobile={isMobile} onSettled={settle} onInteract={wake} />
           </Physics>
 
           <Environment blur={0.75}>
@@ -141,10 +153,14 @@ export default function BandCard() {
 
 function Band({
   isMobile,
+  onSettled,
+  onInteract,
   maxSpeed = 50,
   minSpeed = 10,
 }: {
   isMobile: boolean;
+  onSettled: () => void;
+  onInteract: () => void;
   maxSpeed?: number;
   minSpeed?: number;
 }) {
@@ -157,10 +173,8 @@ function Band({
 
   const card = useRef<any>(null);
 
-  const vec = new Vector3();
-  const ang = new Vector3();
-  const rot = new Vector3();
-  const dir = new Vector3();
+  const [vec, ang, rot, dir] = useMemo(() => Array.from({ length: 4 }, () => new Vector3()), []);
+  const settledFrames = useRef(0);
 
   const segmentProps: any = {
     type: "dynamic",
@@ -213,7 +227,7 @@ function Band({
     return tex;
   }, []);
 
-  const userTexture = useTexture("/assets/azizxon.jpg");
+  const userTexture = useTexture("/assets/azizxon.webp");
 
   const cardTexture = useMemo(() => {
     if (!userTexture || !userTexture.image) return null;
@@ -386,7 +400,7 @@ function Band({
 
   useFrame((state, delta) => {
     if (
-      dragged !== null &&
+      dragged &&
       card.current &&
       canDrag
     ) {
@@ -513,6 +527,15 @@ function Band({
         z: ang.z,
       });
     }
+    const bodies = [j1.current, j2.current, j3.current, card.current];
+    const still = !dragged && bodies.every(body => {
+      if (!body) return false;
+      const velocity = body.linvel();
+      const spin = body.angvel();
+      return Math.hypot(velocity.x, velocity.y, velocity.z) < 0.02 && Math.hypot(spin.x, spin.y, spin.z) < 0.02;
+    });
+    settledFrames.current = still ? settledFrames.current + 1 : 0;
+    if (settledFrames.current === 45) onSettled();
   });
 
   curve.curveType = "chordal";
@@ -594,6 +617,8 @@ function Band({
             }}
             onPointerDown={(e: any) => {
               if (!canDrag) return;
+              settledFrames.current = 0;
+              onInteract();
 
               e.target.setPointerCapture(
                 e.pointerId
